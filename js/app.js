@@ -278,7 +278,8 @@
         }
         return (location.hash || "").replace(/^#/, "") || "trang-chu";
     }
-    var MENU = [["trang-chu", "Trang chủ"], ["san-pham", "Sản phẩm"], ["giai-phap", "Giải pháp"], ["cong-nghe", "Công nghệ"], ["du-an", "Dự án"], ["gioi-thieu", "Giới thiệu"]];
+    function anMuc(r) { return (C.anMuc || []).indexOf(r) >= 0; }
+    var MENU = [["trang-chu", "Trang chủ"], ["san-pham", "Sản phẩm"], ["giai-phap", "Giải pháp"], ["cong-nghe", "Công nghệ"], ["du-an", "Dự án"], ["gioi-thieu", "Giới thiệu"]].filter(function (m) { return !anMuc(m[0]); });
     var MENU_THEM = [["gp-ca-nhan-gia-dinh", "Cá nhân, gia đình"], ["bai-viet", "Bài viết"], ["video", "Video"], ["tammi", "Kết nối Tammi"], ["lien-he", "Liên hệ"], ["dang-ky", "Đăng ký tư vấn"]];
     function theoAM(s) { return String(s || "").replace(/\{hoTen\}/g, CN.hoTen).replace(/\{donVi\}/g, CN.donVi).replace(/\{diaBan\}/g, CN.diaBan || ""); }
     function megaMenu() {
@@ -373,7 +374,7 @@
                 '<p style="margin-top:10px"><b>' + esc(TH.khauHieu || "") + "</b><br>" + esc(TH.thongDiep || "") + "</p>" +
                 '<p class="chan-ghi">' + esc(theoAM(anDT() && TH.tuyenBoAnDanh ? TH.tuyenBoAnDanh : TH.tuyenBo)) + " Thông tin sản phẩm chính thức tại viettel.vn.</p></div>" +
                 "<div><h4>Giải pháp</h4>" + NHOM.map(function (n) { return '<a href="' + lk("gp-" + n.id) + '">' + n.stt + " · " + esc(tenNhomNgan(n)) + "</a>"; }).join("") + "</div>" +
-                '<div><h4>Khám phá</h4><a href="' + lk("san-pham") + '">Sản phẩm – Dịch vụ</a><a href="' + lk("cong-nghe") + '">Công nghệ mới</a><a href="' + lk("du-an") + '">Dự án</a><a href="' + lk("tin-tuc") + '">Tin tức – Kiến thức</a><a href="' + lk("video") + '">Video</a><a href="' + lk("gioi-thieu") + '">Giới thiệu</a></div>' +
+                '<div><h4>Khám phá</h4><a href="' + lk("san-pham") + '">Sản phẩm – Dịch vụ</a><a href="' + lk("cong-nghe") + '">Công nghệ mới</a>' + (anMuc("du-an") ? "" : '<a href="' + lk("du-an") + '">Dự án</a>') + '<a href="' + lk("tin-tuc") + '">Tin tức – Kiến thức</a><a href="' + lk("video") + '">Video</a><a href="' + lk("gioi-thieu") + '">Giới thiệu</a></div>' +
                 "<div><h4>Liên hệ</h4><a href=\"tel:" + esc(CN.dienThoai) + '">Điện thoại: ' + sdtDep(CN.dienThoai) + "</a>" +
                 '<a href="mailto:' + esc(CN.email) + '">' + esc(CN.email) + "</a>" +
                 '<a href="' + lk("tammi") + '">Tammi ID: ' + esc(C.tammi.id) + "</a>" +
@@ -596,7 +597,7 @@
         var kv = khoiVideoSP();
         if (kv)
             h += '<section class="dai xam gon"><div class="khung"><div class="dai-dau gon"><h2>Video sản phẩm</h2><a class="lk" href="' + lk("video") + '">Tất cả ' + bt("mui") + "</a></div>" + kv + "</div></section>";
-        if (duAn.length)
+        if (duAn.length && !anMuc("du-an"))
             h += '<section class="dai gon"><div class="khung"><div class="dai-dau gon"><h2>Dự án tiêu biểu</h2><a class="lk" href="' + lk("du-an") + '">Xem tất cả ' + bt("mui") + '</a></div><div class="luoi-sp">' + duAn.slice(0, 3).map(theND).join("") + "</div></div></section>";
         var bvMoi = dsBaiViet().slice(0, 3);
         if (bvMoi.length)
@@ -697,7 +698,7 @@
     function trangLogo() {
         if (!DUYET)
             return khongThay();
-        var h = dauTrang("", "Duyệt logo KẾT NỐI SỐ", "Ba phương án thiết kế mới, chỉ dùng 6 màu của chuẩn nhận diện Viettel. Không dùng logo Viettel, không dùng logo ĐẶNG VĂN NHIÊN DIGITAL. Trang này chỉ hiện ở bản xem thử.", [["", "Duyệt logo"]]);
+        var h = dauTrang("", "Duyệt logo KẾT NỐI SỐ", "Ba phương án thiết kế mới, chỉ dùng 6 màu của chuẩn nhận diện Viettel. Không dùng logo Viettel, không dùng logo thương hiệu cá nhân. Trang này chỉ hiện ở bản xem thử.", [["", "Duyệt logo"]]);
         h += '<section class="dai"><div class="khung"><div class="luoi-logo">' + KNS.phuongAnLogo.map(function (pa) {
             return '<article class="the-logo' + (pa.id === TH.logo ? " dang-dung" : "") + '"><h3>' + esc(pa.ten) + (pa.deXuat ? ' <span class="tt-cn ok">Em đề xuất</span>' : "") + (pa.id === TH.logo ? ' <span class="tt-cn cho">Đang dùng tạm</span>' : "") + "</h3>" +
                 '<div class="logo-sang">' + logoKNS("mau", pa.id) + '</div><div class="logo-toi">' + logoKNS("trang", pa.id) + "</div>" +
@@ -1581,6 +1582,8 @@
         var r = tuyen(), h, td, hop = $("#hop-tammi");
         if (hop && hop.open)
             hop.close();
+        if (anMuc(r))
+            r = "trang-chu";
         if (r === "trang-chu") {
             h = trangChu();
             td = C.seo.tieuDe;
