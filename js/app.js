@@ -71,6 +71,43 @@
         "nha": '<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-5h4v5"/>',
         "cham": '<circle cx="12" cy="12" r="4"/>'
     };
+    function demNguoiXem() {
+        var o = $("#dem-luot"), d = C.demLuot || {};
+        if (!o)
+            return;
+        var hien = function (x, ghi) {
+            var so = function (v) { return v == null ? "–" : Number(v).toLocaleString("vi-VN"); };
+            o.innerHTML = '<span class="dl-tieu">' + bt("bieu-do") + "Người xem</span>" +
+                [["Hôm nay", x.ngay], ["Tháng này", x.thang], ["Năm nay", x.nam], ["Tổng cộng", x.tong]].map(function (m) { return '<span class="dl-o"><b class="so">' + so(m[1]) + "</b><small>" + m[0] + "</small></span>"; }).join("") +
+                (ghi ? '<span class="dl-ghi">' + esc(ghi) + "</span>" : "");
+            o.hidden = false;
+        };
+        if (!d.diemDem || !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(d.diemDem)) {
+            if (DUYET)
+                hien({}, "Bản xem thử: bộ đếm chưa nối. Sau khi anh triển khai máy đếm, số liệu hiện ở web thật.");
+            return;
+        }
+        if (TRONG_CLAUDE) {
+            if (DUYET)
+                hien({}, "Trong Claude không gửi được dữ liệu ra ngoài, nên không đếm ở đây. Số liệu xem ở web thật.");
+            return;
+        }
+        var hom = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10), daDem = "";
+        try {
+            daDem = localStorage.getItem("cds-dem-" + d.ma) || "";
+        }
+        catch (e) { }
+        var lan = daDem !== hom && !DUYET;
+        fetch(d.diemDem + "?site=" + encodeURIComponent(d.ma) + (lan ? "&hit=1" : ""), { cache: "no-store" })
+            .then(function (r) { return r.json(); })
+            .then(function (x) { if (!x || x.loi)
+            return; if (lan)
+            try {
+                localStorage.setItem("cds-dem-" + d.ma, hom);
+            }
+            catch (e) { } hien(x, x.tu ? "Tính từ " + x.tu.split("-").reverse().join("/") : ""); })
+            .catch(function () { });
+    }
     function bt(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (BT[n] || BT.cham) + "</svg>"; }
     var NHOM = CDS.nhom, SP_TAT = CDS.sanPham || [];
     var TT = C.trongTam || {}, TT_NHOM = (TT.nhom || []).filter(function (id) { return NHOM.some(function (n) { return n.id === id; }); });
@@ -333,7 +370,9 @@
                 '<a href="' + lk("tammi") + '">Tammi ID: ' + esc(C.tammi.id) + "</a>" +
                 '<a href="' + lk("bao-mat") + '">Chính sách bảo mật</a>' +
                 (TINH && !DUYET ? "" : '<a href="' + lk("quan-tri") + '">Quản trị</a>') + (DUYET ? '<a href="' + lk("logo") + '">Duyệt logo</a>' : "") + "</div>" +
+                '<div class="dem-luot" id="dem-luot" hidden></div>' +
                 '<div class="duoi"><span>© ' + new Date().getFullYear() + " KẾT NỐI SỐ · " + esc(C.tenMien ? tenMien(C.tenMien) : TH.tenMien || "") + " · " + esc(CN.hoTen) + "</span><span>Bản " + esc(C.phienBan) + "</span></div></div>";
+        demNguoiXem();
         $("#noi").innerHTML =
             '<a class="nb nb-goi" href="tel:' + esc(CN.dienThoai) + '" aria-label="Gọi ' + sdtDep(CN.dienThoai) + '">' + bt("dt") + "<span>Gọi</span></a>" +
                 '<a class="nb nb-dk" href="' + lk("dang-ky") + '" data-dk="tu-van">' + bt("lich") + "<span>Đăng ký</span></a>" +
@@ -445,7 +484,7 @@
             '<div class="ts-than"><h3><a href="' + url + '">' + esc(p.ten) + "</a></h3>" +
             (li.length ? '<ul class="ts-li">' + li.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
             '<div class="ts-gia">' + (gt ? "<small>" + esc(gt.kieu) + (gt.vat ? " · " + esc(gt.vat) : "") + "</small><b>" + gt.gia + "</b><span>" + esc(gt.goi) + (gt.so > 1 ? " · " + gt.so + " gói" : "") + "</span>"
-            : '<small>Giá</small><b class="lh">Liên hệ báo giá</b>') + "</div>" +
+            : '<small>Giá</small><b class="gia-lh">Liên hệ báo giá</b>') + "</div>" +
             (nhanTinCay(p) ? '<div class="ts-tc">' + nhanTinCay(p) + "</div>" : "") +
             '<div class="ts-nut"><a class="nut nut-vien nut-nho" href="' + url + '"><span class="ts-xem">Xem chi tiết</span><span class="ts-ngan">Chi tiết</span></a><a class="nut nut-do nut-nho" href="' + lk("dang-ky") + '" data-dk="tu-van" data-sp="' + p.id + '">Đăng ký</a></div></div></article>';
     }
@@ -825,7 +864,7 @@
             : anhSP(p, 1) + (chuAnh ? "<figcaption>" + chuAnh + "</figcaption>" : "")) + "</figure>" +
             "<div>" + (n.ten ? '<span class="nhan">' + esc(n.ten) + "</span>" : "") + "<h1>" + esc(p.ten) + "</h1>" +
             '<p class="sp-mo">' + esc(p.khauHieu || p.gioiThieu) + "</p>" +
-            '<div class="sp-gia-nhanh">' + (gt ? "<small>" + esc(gt.kieu) + (gt.vat ? " · " + esc(gt.vat) : "") + "</small><b>" + gt.gia + "</b><span>" + esc(gt.goi) + (gt.so > 1 ? " · xem " + gt.so + " gói bên dưới" : "") + "</span>" : '<small>Giá</small><b class="lh">Liên hệ báo giá</b><span>Báo giá chính thức theo quy mô sử dụng</span>') + "</div>" +
+            '<div class="sp-gia-nhanh">' + (gt ? "<small>" + esc(gt.kieu) + (gt.vat ? " · " + esc(gt.vat) : "") + "</small><b>" + gt.gia + "</b><span>" + esc(gt.goi) + (gt.so > 1 ? " · xem " + gt.so + " gói bên dưới" : "") + "</span>" : '<small>Giá</small><b class="gia-lh">Liên hệ báo giá</b><span>Báo giá chính thức theo quy mô sử dụng</span>') + "</div>" +
             '<div class="hang-nut"><button type="button" class="nut nut-do" data-cuon="dk-sp">Đăng ký</button>' +
             (p.bangGia ? '<button type="button" class="nut nut-vien" data-cuon="bang-gia">Xem bảng giá</button>' : nutDK("bao-gia", "Nhận báo giá", "nut-vien")) +
             (coVideo ? '<button type="button" class="nut nut-mo" data-cuon="video-sp">' + bt("phat") + "Video</button>" : "") + "</div></div></div></div></section>";
