@@ -1,36 +1,27 @@
 window.CDS = window.CDS || {};
 CDS.cauHinh = {
-    phienBan: "KNS 1.1.10 · 20/12/2026",
+    phienBan: "KNS 1.1.12 · 20/12/2026",
     datMua: false,
     cheDo: "duyet",
     duongDan: "hash",
     tenMien: "",
     caNhan: {
-        hoTen: "Đặng Văn Nhiên",
-        chucDanh: "Phó Giám đốc phụ trách Khách hàng doanh nghiệp",
-        chucDanhNgan: "Phó Giám đốc",
+        hienDanhTinh: false,
+        tenLienHe: "tư vấn viên KẾT NỐI SỐ",
+        hoTen: "",
+        chucDanh: "",
+        chucDanhNgan: "",
         donVi: "Viettel Đồng Nai",
         diaBan: "Đồng Nai",
         dienThoai: "0978802626",
         email: "nhiensg@gmail.com",
         linhVuc: "Viễn thông, công nghệ thông tin và chuyển đổi số",
-        anh: "assets/chan-dung.webp",
-        anhNho: "assets/chan-dung-nho.webp",
-        anhVuong: "assets/chan-dung-vuong.webp",
+        anh: "",
+        anhNho: "",
+        anhVuong: "",
         anhBanner: "",
-        gioiThieu: [
-            "Kỹ sư viễn thông, hơn 24 năm kinh nghiệm tại Viettel, từ kỹ thuật đến quản lý kinh doanh ở các tỉnh, thành phố, tổng công ty và thị trường nước ngoài.",
-            "Hiện phụ trách khối khách hàng doanh nghiệp của Viettel Đồng Nai: đồng hành cùng doanh nghiệp, phường xã và hộ kinh doanh trong chuyển đổi số.",
-            "Cách làm việc: hiểu nhu cầu, tìm đúng nguyên nhân, tư vấn giá trị, thiết kế giải pháp, triển khai, đo hiệu quả và đồng hành lâu dài."
-        ],
-        chang: [
-            { ten: "Viettel Đồng Nai", vaiTro: "Phó Giám đốc phụ trách Khách hàng doanh nghiệp", nam: "từ 2025" },
-            { ten: "Viettel Bến Tre, Viettel Bình Dương", vaiTro: "Giám đốc", nam: "2019 – 2025" },
-            { ten: "Unitel (Lào), Bitel (Peru)", vaiTro: "Quản lý kinh doanh, chiến lược tại thị trường nước ngoài", nam: "2016 – 2019" },
-            { ten: "Tổng Công ty Viễn thông Viettel", vaiTro: "Phó Tổng Giám đốc", nam: "2015 – 2016" },
-            { ten: "Viettel An Giang, Hà Nội, Hải Phòng", vaiTro: "Giám đốc", nam: "2011 – 2015" },
-            { ten: "Viettel TP. Hồ Chí Minh", vaiTro: "Kỹ thuật, quản lý", nam: "2003 – 2010" }
-        ],
+        gioiThieu: [],
+        chang: [],
         changDaDuyet: false
     },
     thongDiep: {
@@ -39,7 +30,13 @@ CDS.cauHinh = {
         khauHieu: "Kết nối công nghệ – Kiến tạo tương lai",
         moTaNgan: "Giải pháp số cho chính quyền, doanh nghiệp và mọi gia đình.",
         moTa: "Bảy nhóm giải pháp cho chính quyền, phường xã, doanh nghiệp, hộ kinh doanh, khu công nghiệp, hạ tầng số và gia đình. Thông tin lấy từ trang chính thức của Viettel, có ngày kiểm tra.",
-        baY: ["Giải pháp toàn diện", "Quản trị thông minh", "Tăng trưởng bền vững"]
+        baY: ["Giải pháp toàn diện", "Quản trị thông minh", "Tăng trưởng bền vững"],
+        banner3D: "assets/kns/canh-cong-nghe-3d.svg",
+        bannerSP: [
+            { id: "dich-vu-cong-mot-cua-dien-tu", nhan: "Một cửa điện tử" },
+            { id: "ftth-doanh-nghiep", nhan: "Internet doanh nghiệp" },
+            { id: "tendoo", nhan: "Tendoo bán hàng" }
+        ]
     },
     trongTam: {
         nhom: [],

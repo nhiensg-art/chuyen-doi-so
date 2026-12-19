@@ -8643,7 +8643,7 @@ CDS.sanPham = [
         "bt": "goi",
         "luuY": "Trang nguồn không xác nhận nội dung. Trang mở được nhưng máy dựng chỉ đọc được thẻ mô tả chung của Viettel Telecom, không có chữ nào về Viettel Tammi, My Viettel, miniapp hay MySign.",
         "anh": "assets/tammi-man-hinh.webp",
-        "anhGoc": "Ảnh màn hình Tammi trên poster do anh Nhiên cung cấp",
+        "anhGoc": "Ảnh màn hình Tammi trên poster giới thiệu Tammi",
         "anhVua": true
     },
     {

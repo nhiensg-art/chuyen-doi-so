@@ -9,6 +9,7 @@ window.CDS = window.CDS || {};
         thongDiep: "CHUYỂN ĐỔI SỐ CÙNG VIETTEL",
         logo: "1",
         logoDaDuyet: false,
+        tuyenBoAnDanh: "KẾT NỐI SỐ là website giới thiệu giải pháp chuyển đổi số của Viettel tại {diaBan}. Đây không phải website, cổng bán hàng hay kênh chính thức của Tập đoàn Viettel. Giá, chính sách và hợp đồng áp dụng theo văn bản chính thức của Viettel tại thời điểm ký.",
         tuyenBo: "KẾT NỐI SỐ là website cá nhân của {hoTen}, cán bộ {donVi}, giới thiệu giải pháp chuyển đổi số của Viettel. Đây không phải website, cổng bán hàng hay kênh chính thức của Tập đoàn Viettel. Giá, chính sách và hợp đồng áp dụng theo văn bản chính thức của Viettel tại thời điểm ký."
     };
     KNS.truyCapNhanh = [
