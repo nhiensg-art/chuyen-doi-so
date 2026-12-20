@@ -1,6 +1,6 @@
 window.CDS = window.CDS || {};
 CDS.cauHinh = {
-    phienBan: "KNS 1.1.13 · 20/12/2026",
+    phienBan: "KNS 1.1.14 · 20/12/2026",
     anMuc: ["du-an"],
     datMua: false,
     cheDo: "duyet",
@@ -52,6 +52,7 @@ CDS.cauHinh = {
         tuNgay: "01/09/2026"
     },
     demLuot: { diemDem: "", ma: "kns" },
+    baoMat: { banMoi: true, benKiemSoat: "Đặng Văn Nhiên, người phụ trách tư vấn của trang KẾT NỐI SỐ", ngayHieuLuc: "20/12/2026", thoiGianLuu: "24 tháng" },
     tiepNhan: {
         diemNhan: "",
         emailNhan: "",

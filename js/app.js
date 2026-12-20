@@ -987,7 +987,45 @@
         return dauTrang("", "Liên hệ", anDT() ? "Tư vấn giải pháp chuyển đổi số Viettel tại " + CN.diaBan + ". Gọi điện, nhắn Tammi hoặc gửi email để được tư vấn và nhận báo giá chính thức." : CN.hoTen + " · " + CN.chucDanh + " · " + CN.donVi, [["", "Liên hệ"]]) +
             '<section class="dai"><div class="khung">' + khoiLienHe() + '<div class="hai-cot" style="margin-top:28px"><div class="khoi"><h2>Gửi yêu cầu trực tuyến</h2><p style="color:var(--than);margin-bottom:14px">Biểu mẫu ngắn, không cần tạo tài khoản. Anh chị chọn thời gian muốn được liên hệ.</p><a class="nut nut-do" href="' + lk("dang-ky") + '">Mở biểu mẫu đăng ký</a></div>' + khoiTammiQR() + "</div></div></section>";
     }
+    function baoMatMoi() {
+        var B = C.baoMat || {}, ben = B.benKiemSoat || "người phụ trách tư vấn của trang KẾT NỐI SỐ", tm = tenMien(C.tenMien || "") || "trang này";
+        var lh = "điện thoại " + sdtDep(CN.dienThoai) + ", email " + CN.email + " hoặc Viettel Tammi (ID " + C.tammi.id + ")";
+        var muc = [
+            ["1. Ai xử lý dữ liệu của anh chị", ["Bên kiểm soát dữ liệu cá nhân: " + ben + ". Liên hệ: " + lh + ".",
+                    "KẾT NỐI SỐ là website giới thiệu giải pháp của Viettel tại " + (CN.diaBan || "Đồng Nai") + ", không phải website chính thức của Tập đoàn Viettel."]],
+            ["2. Dữ liệu được thu thập", ["Khi anh chị gửi biểu mẫu: họ tên, số điện thoại, email (nếu có), tên đơn vị, nhóm khách hàng, khu vực, sản phẩm quan tâm, nội dung nhu cầu, thời gian muốn được liên hệ và thời điểm anh chị đồng ý.",
+                    "Khi anh chị xem trang: chỉ đếm số lượt theo trang, nguồn giới thiệu và mã chiến dịch quảng cáo (nếu có). Không ghi họ tên, địa chỉ IP hay thông tin thiết bị.",
+                    "Trang không hỏi số căn cước, số tài khoản ngân hàng, mật khẩu và không thu thập dữ liệu cá nhân nhạy cảm."]],
+            ["3. Mục đích xử lý", ["Liên hệ tư vấn, khảo sát, gửi báo giá theo yêu cầu của anh chị.",
+                    "Chăm sóc, hỗ trợ trong quá trình anh chị cân nhắc hoặc sử dụng dịch vụ.",
+                    "Thống kê tổng hợp lượt xem để cải thiện nội dung trang.",
+                    "Không bán dữ liệu. Không gửi quảng cáo hàng loạt. Chỉ gửi thông tin chương trình mới khi anh chị đồng ý riêng."]],
+            ["4. Căn cứ xử lý", ["Sự đồng ý của anh chị: ô đồng ý ở biểu mẫu không được tích sẵn, chỉ gửi được khi anh chị tự tích. Thời điểm đồng ý được lưu làm bằng chứng.",
+                    "Anh chị có thể rút lại sự đồng ý bất kỳ lúc nào. Việc rút lại không ảnh hưởng tới những lần xử lý đã thực hiện trước đó."]],
+            ["5. Nơi lưu và cách bảo vệ", ["Thông tin gửi qua biểu mẫu được truyền qua kết nối mã hóa (HTTPS) và lưu trong bảng tính Google Sheets thuộc tài khoản của bên kiểm soát dữ liệu. Dịch vụ của Google có thể đặt máy chủ ngoài lãnh thổ Việt Nam.",
+                    "Chỉ bên kiểm soát dữ liệu và người được giao chăm sóc anh chị được xem. Thư báo yêu cầu mới không chứa họ tên, số điện thoại của anh chị.",
+                    "Nhà cung cấp lưu trữ trang (GitHub) có thể ghi nhật ký kỹ thuật như địa chỉ IP theo chính sách riêng của họ. Trang không dùng cookie quảng cáo; trình duyệt chỉ lưu tạm nội dung biểu mẫu và tự xóa khi anh chị đóng thẻ."]],
+            ["6. Chia sẻ dữ liệu", ["Chỉ chuyển cho đơn vị của Viettel trực tiếp khảo sát, triển khai dịch vụ khi anh chị đồng ý sử dụng dịch vụ đó.",
+                    "Cung cấp cho cơ quan nhà nước có thẩm quyền khi pháp luật yêu cầu. Ngoài hai trường hợp trên, không chia sẻ cho bên thứ ba."]],
+            ["7. Thời gian lưu", ["Lưu tối đa " + (B.thoiGianLuu || "24 tháng") + " kể từ lần liên hệ cuối nếu không phát sinh hợp đồng; sau đó xóa. Có hợp đồng thì lưu theo hồ sơ hợp đồng và quy định pháp luật.",
+                    "Anh chị yêu cầu xóa thì xóa sớm hơn."]],
+            ["8. Quyền của anh chị", ["Được biết về việc xử lý dữ liệu; đồng ý, không đồng ý, rút lại sự đồng ý; xem, chỉnh sửa; yêu cầu cung cấp, xóa, hạn chế xử lý; phản đối xử lý; khiếu nại, tố cáo, yêu cầu bồi thường theo Luật Bảo vệ dữ liệu cá nhân."]],
+            ["9. Cách gửi yêu cầu", ["Gửi qua " + lh + ", ghi rõ yêu cầu và số điện thoại đã đăng ký.",
+                    "Chúng tôi phản hồi trong 02 ngày làm việc và thực hiện trong thời hạn Nghị định 356/2025/NĐ-CP quy định."]],
+            ["10. Khi có sự cố", ["Nếu xảy ra lộ, mất dữ liệu, chúng tôi xử lý ngay, thông báo cho anh chị bị ảnh hưởng và cơ quan chức năng theo quy định."]],
+            ["11. Cập nhật chính sách", ["Khi thay đổi chính sách (ví dụ: dùng công cụ đo hiệu quả quảng cáo), trang này sẽ ghi rõ nội dung và ngày cập nhật."]]
+        ];
+        var dau = "Áp dụng cho " + tm + (B.ngayHieuLuc ? " từ ngày " + B.ngayHieuLuc : "") + ". Căn cứ Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP.";
+        return dauTrang("", "Chính sách bảo mật", "Cách trang này thu thập, sử dụng và bảo vệ dữ liệu cá nhân anh chị cung cấp.", [["", "Chính sách bảo mật"]]) +
+            '<section class="dai"><div class="khung" style="max-width:820px">' +
+            (DUYET && !B.banMoi ? '<p class="ghi-chu do" style="margin-bottom:16px"><b>Bản nháp chờ anh duyệt.</b> Trang thật vẫn dùng bản cũ cho tới khi bật baoMat.banMoi.</p>' : "") +
+            '<p class="ghi-chu xam" style="margin-bottom:16px">' + esc(dau) + "</p>" +
+            muc.map(function (m) { return '<div class="khoi"><h2>' + esc(m[0]) + "</h2>" + m[1].map(function (d) { return '<p style="color:var(--than);margin-top:6px">' + esc(d) + "</p>"; }).join("") + "</div>"; }).join("") +
+            "</div></section>";
+    }
     function baoMat() {
+        if ((C.baoMat || {}).banMoi || DUYET)
+            return baoMatMoi();
         var muc = [
             ["Thông tin được thu thập", "Khi anh chị gửi biểu mẫu đăng ký: họ tên, số điện thoại, email (nếu có), tên đơn vị, địa phương, sản phẩm quan tâm, nội dung nhu cầu và thời gian muốn được liên hệ. Trang không yêu cầu số căn cước, số tài khoản ngân hàng hay mật khẩu."],
             ["Mục đích sử dụng", "Chỉ để liên hệ tư vấn, khảo sát, báo giá theo yêu cầu của anh chị và chăm sóc sau đó. Không dùng để gửi quảng cáo hàng loạt khi chưa có sự đồng ý."],
