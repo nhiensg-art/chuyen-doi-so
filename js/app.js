@@ -279,8 +279,8 @@
         return (location.hash || "").replace(/^#/, "") || "trang-chu";
     }
     function anMuc(r) { return (C.anMuc || []).indexOf(r) >= 0; }
-    var MENU = [["trang-chu", "Trang chủ"], ["san-pham", "Sản phẩm"], ["giai-phap", "Giải pháp"], ["cong-nghe", "Công nghệ"], ["du-an", "Dự án"], ["gioi-thieu", "Giới thiệu"]].filter(function (m) { return !anMuc(m[0]); });
-    var MENU_THEM = [["gp-ca-nhan-gia-dinh", "Cá nhân, gia đình"], ["bai-viet", "Bài viết"], ["video", "Video"], ["tammi", "Kết nối Tammi"], ["lien-he", "Liên hệ"], ["dang-ky", "Đăng ký tư vấn"]];
+    var MENU = [["trang-chu", "Trang chủ"], ["san-pham", "Sản phẩm"], ["giai-phap", "Giải pháp"], ["cong-nghe", "Công nghệ"], ["bai-viet", "Bài viết"], ["du-an", "Dự án"], ["gioi-thieu", "Giới thiệu"]].filter(function (m) { return !anMuc(m[0]); });
+    var MENU_THEM = [["gp-ca-nhan-gia-dinh", "Cá nhân, gia đình"], ["video", "Video"], ["tammi", "Kết nối Tammi"], ["lien-he", "Liên hệ"], ["dang-ky", "Đăng ký tư vấn"]];
     function theoAM(s) { return String(s || "").replace(/\{hoTen\}/g, CN.hoTen).replace(/\{donVi\}/g, CN.donVi).replace(/\{diaBan\}/g, CN.diaBan || ""); }
     function megaMenu() {
         return '<div class="mega" role="region" aria-label="Bảy nhóm giải pháp"><div class="mega-luoi">' + NHOM.map(function (n) {
@@ -374,7 +374,7 @@
                 '<p style="margin-top:10px"><b>' + esc(TH.khauHieu || "") + "</b><br>" + esc(TH.thongDiep || "") + "</p>" +
                 '<p class="chan-ghi">' + esc(theoAM(anDT() && TH.tuyenBoAnDanh ? TH.tuyenBoAnDanh : TH.tuyenBo)) + " Thông tin sản phẩm chính thức tại viettel.vn.</p></div>" +
                 "<div><h4>Giải pháp</h4>" + NHOM.map(function (n) { return '<a href="' + lk("gp-" + n.id) + '">' + n.stt + " · " + esc(tenNhomNgan(n)) + "</a>"; }).join("") + "</div>" +
-                '<div><h4>Khám phá</h4><a href="' + lk("san-pham") + '">Sản phẩm – Dịch vụ</a><a href="' + lk("cong-nghe") + '">Công nghệ mới</a>' + (anMuc("du-an") ? "" : '<a href="' + lk("du-an") + '">Dự án</a>') + '<a href="' + lk("tin-tuc") + '">Tin tức – Kiến thức</a><a href="' + lk("video") + '">Video</a><a href="' + lk("gioi-thieu") + '">Giới thiệu</a></div>' +
+                '<div><h4>Khám phá</h4><a href="' + lk("san-pham") + '">Sản phẩm – Dịch vụ</a><a href="' + lk("cong-nghe") + '">Công nghệ mới</a>' + (anMuc("du-an") ? "" : '<a href="' + lk("du-an") + '">Dự án</a>') + (anMuc("tin-tuc") ? '<a href="' + lk("bai-viet") + '">Bài viết</a>' : '<a href="' + lk("bai-viet") + '">Bài viết</a><a href="' + lk("tin-tuc") + '">Tin tức – Kiến thức</a>') + '<a href="' + lk("video") + '">Video</a><a href="' + lk("gioi-thieu") + '">Giới thiệu</a></div>' +
                 "<div><h4>Liên hệ</h4><a href=\"tel:" + esc(CN.dienThoai) + '">Điện thoại: ' + sdtDep(CN.dienThoai) + "</a>" +
                 '<a href="mailto:' + esc(CN.email) + '">' + esc(CN.email) + "</a>" +
                 '<a href="' + lk("tammi") + '">Tammi ID: ' + esc(C.tammi.id) + "</a>" +
@@ -888,7 +888,7 @@
             (b.ghiChu || []).map(function (t) { return '<p class="bg-ghi-chu">' + esc(t) + "</p>"; }).join("");
         if (ds.length > 1)
             h += '<div class="bg-tab" role="tablist" aria-label="Nhóm gói cước">' + ds.map(function (n, i) { return '<button type="button" role="tab" data-bg="' + i + '" aria-selected="' + (i === 0) + '">' + esc(n.ten) + "</button>"; }).join("") + "</div>";
-        h += ds.map(function (n, i) { return '<div class="bg-nhom" data-bg-nhom="' + i + '"' + (i ? " hidden" : "") + ">" + (ds.length === 1 && n.ten ? '<h3 class="bg-ten-nhom">' + esc(n.ten) + "</h3>" : "") + (n.__i = i, n.goi.length > 6 ? bang(n) : '<div class="luoi-gia">' + n.goi.map(function (g, gi) { return theGoi(g, i, gi); }).join("") + "</div>") + "</div>"; }).join("");
+        h += ds.map(function (n, i) { return '<div class="bg-nhom" data-bg-nhom="' + i + '"' + (i ? " hidden" : "") + ">" + (ds.length === 1 && n.ten ? '<h3 class="bg-ten-nhom">' + esc(n.ten) + "</h3>" : "") + (n.__i = i, n.goi.length > 6 ? bang(n) : '<div class="luoi-gia">' + n.goi.map(function (g, gi) { return theGoi(g, i, gi); }).join("") + "</div>" + (n.goi.length > 1 ? '<p class="bg-vuot">Vuốt ngang để xem đủ ' + n.goi.length + " gói</p>" : "")) + "</div>"; }).join("");
         h += '<p class="bg-nguon">Giá niêm yết trên trang chính thức <a href="' + esc(b.nguon) + '" target="_blank" rel="noopener">' + esc(b.nguon.replace(/^https:\/\//, "")) + "</a>, đọc ngày " + esc(ngayVN(b.ngayDoc)) + ". Giá có thể thay đổi; giá áp dụng cho đơn vị theo báo giá chính thức tại thời điểm ký.</p>" +
             '<div class="hang-nut giua">' + (coDatMua() ? '<a class="nut nut-do" href="' + lk("don-hang") + '">Xem đơn đặt mua</a>' + nutDK("bao-gia", "Yêu cầu báo giá", "nut-vien") : nutDK("bao-gia", "Yêu cầu báo giá", "nut-do")) + "</div></div></section>";
         return h;
@@ -964,6 +964,12 @@
                 CDS.loaiDuAn.map(function (l) { return '<button class="chip" data-da="' + esc(l) + '" aria-pressed="' + (locDA === l) + '">' + esc(l) + "</button>"; }).join("") + "</div>";
             if (locDA !== "tat-ca")
                 ds = ds.filter(function (x) { return x.phanLoai === locDA; });
+        }
+        if (!ds.length && !DUYET) {
+            if (loai === "video")
+                return h.replace(/<h2[^>]*>Video hướng dẫn<\/h2>$/, "") + "</div></section>";
+            trongMT = "Mời anh chị xem các bài viết chia sẻ hoặc liên hệ để được tư vấn trực tiếp.";
+            trongTD = "Nội dung đang được cập nhật";
         }
         h += ds.length ? '<div class="luoi-sp">' + ds.map(theND).join("") + "</div>" : oTrong(trongTD, trongMT);
         return h + "</div></section>";
@@ -1621,7 +1627,7 @@
         if (hop && hop.open)
             hop.close();
         if (anMuc(r))
-            r = "trang-chu";
+            r = r === "tin-tuc" ? "bai-viet" : "trang-chu";
         if (r === "trang-chu") {
             h = trangChu();
             td = C.seo.tieuDe;

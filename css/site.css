@@ -563,7 +563,7 @@ a.sp:hover .sp-anh img{transform:scale(1.03)}
   .khoi-do{bottom:72px}
   .the-noi{position:relative;left:auto;right:auto;top:auto;transform:none;animation:none;white-space:normal;min-height:60px;line-height:1.25}
   .the-noi.t1,.the-noi.t2{left:auto;right:auto;top:auto;transform:none}
-  .hai-cot,.tammi,.gt,.bm{grid-template-columns:1fr}
+  .hai-cot,.tammi,.gt,.bm{grid-template-columns:minmax(0,1fr)}
   .dinh{position:static}
   .chan .khung{grid-template-columns:1fr 1fr}
   .dai{padding-block:52px}
@@ -1302,3 +1302,10 @@ body{padding-bottom:0}
 .nut-den{background:#fff;color:var(--den);border-color:var(--den)}
 .nut-den:hover{background:var(--xam-nhat);color:var(--den)}
 @media (min-width:761px){nav.noi .n-tro-ly{background:#fff;color:var(--den);box-shadow:0 0 0 1px var(--ke),var(--bong-noi)}nav.noi .n-tro-ly svg{color:var(--do)}}
+
+.bg-vuot{display:none}
+@media (max-width:640px){
+  .luoi-gia:not(:has(> .the-gia:only-child)){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-20px;padding:4px 20px 12px;scroll-padding-inline:20px;overscroll-behavior-x:contain}
+  .luoi-gia:not(:has(> .the-gia:only-child))>.the-gia{flex:0 0 min(82%,300px);scroll-snap-align:start}
+  .bg-vuot{display:block;font-size:13.5px;color:var(--than);margin:4px 0 0;text-align:center}
+}
