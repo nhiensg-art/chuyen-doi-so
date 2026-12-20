@@ -509,10 +509,10 @@
             return '<polygon points="' + pt([P(x, y, z + hc), P(x + w, y, z + hc), P(x + w, y + d, z + hc), P(x, y + d, z + hc)]) + '" fill="' + m[0] + '"/><polygon points="' + pt([P(x, y + d, z + hc), P(x + w, y + d, z + hc), P(x + w, y + d, z), P(x, y + d, z)]) + '" fill="' + m[1] + '"/><polygon points="' + pt([P(x + w, y, z + hc), P(x + w, y + d, z + hc), P(x + w, y + d, z), P(x + w, y, z)]) + '" fill="' + m[2] + '"/>';
         };
         var mach = [[[-4, 3], [-1.5, 3], [-1.5, 0.4]], [[1.2, -1], [3.2, -1], [3.2, 3.6]], [[0.9, 2.8], [0.9, 3.8]], [[-3.6, -3.4], [-1.2, -3.4]]].map(function (d) { return '<polyline points="' + pt(d.map(function (q) { return P(q[0], q[1], 0.6); })) + '"/>'; }).join("");
-        var nut = [[-4, 3, "#EE0033"], [3.2, 3.6, "#44494D"], [0.9, 3.8, "#EE0033"], [-3.6, -3.4, "#44494D"]].map(function (q) { var x = P(q[0], q[1], 0.6); return '<circle cx="' + x[0].toFixed(1) + '" cy="' + x[1].toFixed(1) + '" r="5" fill="' + q[2] + '"/>'; }).join("");
+        var nut = [[-4, 3, "#EE0033"], [3.2, 3.6, "#44494D"], [0.9, 3.8, "#EE0033"], [-3.6, -3.4, "#44494D"]].map(function (q) { var x = P(q[0], q[1], 0.6); return '<circle class="td-nut" cx="' + x[0].toFixed(1) + '" cy="' + x[1].toFixed(1) + '" r="5" fill="' + q[2] + '"/>'; }).join("");
         TT_DAU = '<svg class="td-3d" viewBox="110 80 380 290" aria-hidden="true" focusable="false">' + khoi(-4, -4, 0, 8, 8, 0.6, "trang") +
-            '<g fill="none" stroke="#B5B4B4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' + mach + "</g>" + nut +
-            khoi(-3, -2.4, 0.6, 2.4, 2.4, 2.6, "do") + khoi(0.6, -3.2, 0.6, 2, 2, 1.5, "xam") + khoi(-0.4, 1, 0.6, 1.8, 1.8, 1, "trang") + "</svg>";
+            '<g class="td-dong" fill="none" stroke="#B5B4B4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' + mach + "</g>" + nut +
+            '<g class="td-k1">' + khoi(-3, -2.4, 0.6, 2.4, 2.4, 2.6, "do") + '</g><g class="td-k2">' + khoi(0.6, -3.2, 0.6, 2, 2, 1.5, "xam") + '</g><g class="td-k3">' + khoi(-0.4, 1, 0.6, 1.8, 1.8, 1, "trang") + "</g></svg>";
         return TT_DAU;
     }
     function dauTrang(nhan, tieuDe, moTa, duongDan) {
@@ -665,7 +665,8 @@
             ((T.tieuDeChinh || []).length ? '<h1 class="kh-loi-ich"><span>' + esc(theoAM(T.tieuDeChinh[0])) + "</span>" + esc(theoAM(T.tieuDeChinh[1] || "")) + "</h1>" : "<h1>" + esc(TH.ten || T.chinh[0]) + "<em>" + esc(T.chinh[1]) + "</em></h1>") +
             (T.khauHieu ? '<p class="kh-khau">' + esc(T.khauHieu) + "</p>" : "") +
             ((T.tieuDeChinh || []).length ? "" : '<p class="kh-mo">' + esc(T.moTaNgan || T.moTa) + "</p>") +
-            '<div class="kh-nut"><a class="nut nut-do" href="' + lk("san-pham") + '">Khám phá sản phẩm</a><a class="nut nut-den" href="' + lk("dang-ky") + '" data-dk="tu-van">Đăng ký tư vấn</a></div></div>' +
+            '<div class="kh-nut"><a class="nut nut-do" href="' + lk("san-pham") + '">Khám phá sản phẩm</a><a class="nut nut-den" href="' + lk("dang-ky") + '" data-dk="tu-van">Đăng ký tư vấn</a></div>' +
+            '<ul class="kh-so"><li>' + bt("cua-hang") + "<span><b>" + spHien().length + "</b> sản phẩm Viettel</span></li><li>" + bt("mang") + "<span><b>" + NHOM.length + "</b> nhóm giải pháp</span></li><li>" + bt("qr") + "<span>Tư vấn qua <b>Tammi</b></span></li></ul></div>" +
             (anDT() ? (T.banner3D ? banner3D(T.banner3D) : bannerSP(chip)) : '<figure class="kh-anh"><span class="kh-khung"><span class="kh-san" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
                 '<img src="' + esc(anhBN) + '"' + (CN.anhNho && !CN.anhBanner ? ' srcset="' + esc(CN.anhNho) + " 506w, " + esc(CN.anh) + ' 796w" sizes="(max-width:560px) 45vw, 380px"' : "") + ' alt="' + esc(CN.hoTen) + ", " + esc(CN.chucDanhNgan) + " " + esc(CN.donVi) + '" width="796" height="1417" fetchpriority="high" decoding="async">' +
                 chip.map(function (c, i) { return '<span class="kh-chip c' + (i + 1) + '" aria-hidden="true">' + bt(c[0]) + "<b>" + c[1] + "</b></span>"; }).join("") + "</span>" +
