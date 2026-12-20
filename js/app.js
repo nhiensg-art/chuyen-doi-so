@@ -442,7 +442,7 @@
         $("#chan").innerHTML =
             '<div class="khung"><div><span class="logo-chan">' + logoKNS("mau") + "</span>" +
                 '<p style="margin-top:10px"><b>' + esc(TH.khauHieu || "") + "</b><br>" + esc(TH.thongDiep || "") + "</p>" +
-                '<p class="chan-ghi">' + esc(theoAM(anDT() && TH.tuyenBoAnDanh ? TH.tuyenBoAnDanh : TH.tuyenBo)) + " Thông tin sản phẩm chính thức tại viettel.vn.</p></div>" +
+                ((anDT() && TH.tuyenBoAnDanh ? TH.tuyenBoAnDanh : TH.tuyenBo) ? '<p class="chan-ghi">' + esc(theoAM(anDT() && TH.tuyenBoAnDanh ? TH.tuyenBoAnDanh : TH.tuyenBo)) + "</p>" : "") + "</div>" +
                 "<div><h4>Giải pháp</h4>" + NHOM.map(function (n) { return '<a href="' + lk("gp-" + n.id) + '">' + n.stt + " · " + esc(tenNhomNgan(n)) + "</a>"; }).join("") + "</div>" +
                 '<div><h4>Khám phá</h4><a href="' + lk("san-pham") + '">Sản phẩm – Dịch vụ</a><a href="' + lk("cong-nghe") + '">Công nghệ mới</a>' + (anMuc("du-an") ? "" : '<a href="' + lk("du-an") + '">Dự án</a>') + (anMuc("tin-tuc") ? '<a href="' + lk("bai-viet") + '">Bài viết</a>' : '<a href="' + lk("bai-viet") + '">Bài viết</a><a href="' + lk("tin-tuc") + '">Tin tức – Kiến thức</a>') + '<a href="' + lk("video") + '">Video</a><a href="' + lk("gioi-thieu") + '">Giới thiệu</a></div>' +
                 "<div><h4>Liên hệ</h4><a href=\"tel:" + esc(CN.dienThoai) + '">Điện thoại: ' + sdtDep(CN.dienThoai) + "</a>" +
