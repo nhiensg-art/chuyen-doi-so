@@ -498,8 +498,25 @@
         if (dau)
             dau.classList.remove("tim-mo");
     }
+    var TT_DAU = "";
+    function trangTriDau() {
+        if (TT_DAU)
+            return TT_DAU;
+        var M = { do: ["#EE0033", "#C4002A", "#9E0022"], trang: ["#FFFFFF", "#F2F2F2", "#B5B4B4"], xam: ["#B5B4B4", "#8E9196", "#44494D"] };
+        var P = function (a, b, h) { return [(a - b) * 0.866 * 26 + 300, (a + b) * 0.5 * 26 - h * 26 + 250]; }, pt = function (q) { return q.map(function (v) { return v[0].toFixed(1) + "," + v[1].toFixed(1); }).join(" "); };
+        var khoi = function (x, y, z, w, d, hc, m) {
+            m = M[m];
+            return '<polygon points="' + pt([P(x, y, z + hc), P(x + w, y, z + hc), P(x + w, y + d, z + hc), P(x, y + d, z + hc)]) + '" fill="' + m[0] + '"/><polygon points="' + pt([P(x, y + d, z + hc), P(x + w, y + d, z + hc), P(x + w, y + d, z), P(x, y + d, z)]) + '" fill="' + m[1] + '"/><polygon points="' + pt([P(x + w, y, z + hc), P(x + w, y + d, z + hc), P(x + w, y + d, z), P(x + w, y, z)]) + '" fill="' + m[2] + '"/>';
+        };
+        var mach = [[[-4, 3], [-1.5, 3], [-1.5, 0.4]], [[1.2, -1], [3.2, -1], [3.2, 3.6]], [[0.9, 2.8], [0.9, 3.8]], [[-3.6, -3.4], [-1.2, -3.4]]].map(function (d) { return '<polyline points="' + pt(d.map(function (q) { return P(q[0], q[1], 0.6); })) + '"/>'; }).join("");
+        var nut = [[-4, 3, "#EE0033"], [3.2, 3.6, "#44494D"], [0.9, 3.8, "#EE0033"], [-3.6, -3.4, "#44494D"]].map(function (q) { var x = P(q[0], q[1], 0.6); return '<circle cx="' + x[0].toFixed(1) + '" cy="' + x[1].toFixed(1) + '" r="5" fill="' + q[2] + '"/>'; }).join("");
+        TT_DAU = '<svg class="td-3d" viewBox="110 80 380 290" aria-hidden="true" focusable="false">' + khoi(-4, -4, 0, 8, 8, 0.6, "trang") +
+            '<g fill="none" stroke="#B5B4B4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' + mach + "</g>" + nut +
+            khoi(-3, -2.4, 0.6, 2.4, 2.4, 2.6, "do") + khoi(0.6, -3.2, 0.6, 2, 2, 1.5, "xam") + khoi(-0.4, 1, 0.6, 1.8, 1.8, 1, "trang") + "</svg>";
+        return TT_DAU;
+    }
     function dauTrang(nhan, tieuDe, moTa, duongDan) {
-        return '<section class="trang-dau"><div class="khung">' +
+        return '<section class="trang-dau">' + trangTriDau() + '<div class="khung">' +
             '<div class="duong-dan"><a href="' + lk("trang-chu") + '">Trang chủ</a>' + (duongDan || []).map(function (d) { return "<span>/</span>" + (d[0] ? '<a href="' + lk(d[0]) + '">' + esc(d[1]) + "</a>" : "<span>" + esc(d[1]) + "</span>"); }).join("") + "</div>" +
             "<h1>" + esc(tieuDe) + "</h1>" + (moTa ? "<p>" + esc(moTa) + "</p>" : "") + "</div></section>";
     }
@@ -1094,11 +1111,11 @@
         ];
         var dau = "Áp dụng cho " + tm + (B.ngayHieuLuc ? " từ ngày " + B.ngayHieuLuc : "") + ". Căn cứ Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP.";
         return dauTrang("", "Chính sách bảo mật", "Cách trang này thu thập, sử dụng và bảo vệ dữ liệu cá nhân anh chị cung cấp.", [["", "Chính sách bảo mật"]]) +
-            '<section class="dai"><div class="khung" style="max-width:820px">' +
+            '<section class="dai"><div class="khung">' +
             (DUYET && !B.banMoi ? '<p class="ghi-chu do" style="margin-bottom:16px"><b>Bản nháp chờ anh duyệt.</b> Trang thật vẫn dùng bản cũ cho tới khi bật baoMat.banMoi.</p>' : "") +
             '<p class="ghi-chu xam" style="margin-bottom:16px">' + esc(dau) + "</p>" +
-            muc.map(function (m) { return '<div class="khoi"><h2>' + esc(m[0]) + "</h2>" + m[1].map(function (d) { return '<p style="color:var(--than);margin-top:6px">' + esc(d) + "</p>"; }).join("") + "</div>"; }).join("") +
-            "</div></section>";
+            '<div class="bm-luoi">' + muc.map(function (m) { return '<div class="khoi"><h2>' + esc(m[0]) + "</h2>" + m[1].map(function (d) { return '<p style="color:var(--than);margin-top:6px">' + esc(d) + "</p>"; }).join("") + "</div>"; }).join("") +
+            "</div></div></section>";
     }
     function baoMat() {
         if ((C.baoMat || {}).banMoi || DUYET)
