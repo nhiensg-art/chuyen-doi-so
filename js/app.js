@@ -574,9 +574,9 @@
         var chip = [["tin-hieu", "5G"], ["ai", "AI"], ["may", "Cloud"], ["cap", "Doanh nghiệp số"], ["toa-nha", "Chính quyền số"]];
         var h = '<section class="kns-hero"><canvas id="nen-cn" aria-hidden="true"></canvas><div class="khung kh-luoi">' +
             '<div class="kh-chu"><span class="nhan">' + esc(T.nhan) + "</span>" +
-            "<h1>" + esc(TH.ten || T.chinh[0]) + "<em>" + esc(T.chinh[1]) + "</em></h1>" +
+            ((T.tieuDeChinh || []).length ? '<h1 class="kh-loi-ich"><span>' + esc(theoAM(T.tieuDeChinh[0])) + "</span>" + esc(theoAM(T.tieuDeChinh[1] || "")) + "</h1>" : "<h1>" + esc(TH.ten || T.chinh[0]) + "<em>" + esc(T.chinh[1]) + "</em></h1>") +
             (T.khauHieu ? '<p class="kh-khau">' + esc(T.khauHieu) + "</p>" : "") +
-            '<p class="kh-mo">' + esc(T.moTaNgan || T.moTa) + "</p>" +
+            ((T.tieuDeChinh || []).length ? "" : '<p class="kh-mo">' + esc(T.moTaNgan || T.moTa) + "</p>") +
             '<div class="kh-nut"><a class="nut nut-do" href="' + lk("san-pham") + '">Khám phá sản phẩm</a><a class="nut nut-den" href="' + lk("dang-ky") + '" data-dk="tu-van">Đăng ký tư vấn</a></div></div>' +
             (anDT() ? (T.banner3D ? banner3D(T.banner3D) : bannerSP(chip)) : '<figure class="kh-anh"><span class="kh-khung"><span class="kh-san" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
                 '<img src="' + esc(anhBN) + '"' + (CN.anhNho && !CN.anhBanner ? ' srcset="' + esc(CN.anhNho) + " 506w, " + esc(CN.anh) + ' 796w" sizes="(max-width:560px) 45vw, 380px"' : "") + ' alt="' + esc(CN.hoTen) + ", " + esc(CN.chucDanhNgan) + " " + esc(CN.donVi) + '" width="796" height="1417" fetchpriority="high" decoding="async">' +

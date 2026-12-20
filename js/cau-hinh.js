@@ -1,6 +1,6 @@
 window.CDS = window.CDS || {};
 CDS.cauHinh = {
-    phienBan: "KNS 1.1.15 · 20/12/2026",
+    phienBan: "KNS 1.1.16 · 20/12/2026",
     anMuc: ["du-an", "tin-tuc"],
     datMua: false,
     cheDo: "duyet",
@@ -29,6 +29,7 @@ CDS.cauHinh = {
         nhan: "KẾT NỐI SỐ · ketnoiso.online",
         chinh: ["Kết nối số", "Chuyển đổi số cùng Viettel"],
         khauHieu: "Kết nối công nghệ – Kiến tạo tương lai",
+        tieuDeChinh: ["Giải pháp số Viettel", " cho doanh nghiệp, hộ kinh doanh và chính quyền tại {diaBan}"],
         moTaNgan: "Giải pháp số cho chính quyền, doanh nghiệp và mọi gia đình.",
         moTa: "Bảy nhóm giải pháp cho chính quyền, phường xã, doanh nghiệp, hộ kinh doanh, khu công nghiệp, hạ tầng số và gia đình. Thông tin lấy từ trang chính thức của Viettel, có ngày kiểm tra.",
         baY: ["Giải pháp toàn diện", "Quản trị thông minh", "Tăng trưởng bền vững"],
