@@ -1,6 +1,6 @@
 window.CDS = window.CDS || {};
 CDS.cauHinh = {
-    phienBan: "KNS 1.1.23 · 20/12/2026",
+    phienBan: "KNS 1.1.24 · 20/12/2026",
     anMuc: ["du-an", "tin-tuc"],
     datMua: false,
     cheDo: "duyet",
@@ -67,6 +67,7 @@ CDS.cauHinh = {
     seo: {
         tieuDe: "KẾT NỐI SỐ – Chuyển đổi số cùng Viettel",
         moTa: "KẾT NỐI SỐ: bảy nhóm giải pháp chuyển đổi số của Viettel cho chính quyền, phường xã, doanh nghiệp, hộ kinh doanh, khu công nghiệp, hạ tầng số và gia đình tại Đồng Nai. Đăng ký tư vấn trực tuyến.",
+        xacMinh: { google: "", bing: "" },
         tuKhoa: ["chuyển đổi số doanh nghiệp", "chuyển đổi số phường xã", "chuyển đổi số hộ kinh doanh", "chuyển đổi số Đồng Nai", "giải pháp Viettel Đồng Nai", "hóa đơn điện tử", "chữ ký số", "hợp đồng điện tử", "dịch vụ công một cửa điện tử", "Tendoo", "Internet doanh nghiệp", "Tammi OA"]
     }
 };
