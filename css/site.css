@@ -1313,3 +1313,14 @@ body{padding-bottom:0}
 .kh-chu h1.kh-loi-ich{font-size:clamp(30px,3.5vw,48px);line-height:1.12;letter-spacing:-.015em;max-width:15em}
 .kh-chu h1.kh-loi-ich span{color:var(--do)}
 @media (max-width:560px){.kh-chu h1.kh-loi-ich{font-size:clamp(22px,6.3vw,28px);line-height:1.18}}
+
+
+.luot-xem{display:inline-flex;align-items:center;gap:5px;color:var(--than);font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap}
+.luot-xem[hidden]{display:none}
+.luot-xem svg{width:16px;height:16px;flex:none}
+.bv-lk .luot-xem{margin-left:auto}
+.lx-vd{display:contents}
+.lx-dong{margin:6px 0 0;font-size:13px}
+.lx-dong:has(.luot-xem[hidden]){display:none}
+.gv-chinh .luot-xem{color:inherit;opacity:.92}
+.bv-meta .luot-xem::before{content:none}

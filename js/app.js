@@ -78,6 +78,7 @@
         "lich": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
         "wifi": '<path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/>',
         "nha": '<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-5h4v5"/>',
+        "mat": '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
         "cham": '<circle cx="12" cy="12" r="4"/>'
     };
     function demNguoiXem() {
@@ -117,6 +118,73 @@
             catch (e) { } hien(x, x.tu ? "Tính từ " + x.tu.split("-").reverse().join("/") : ""); })
             .catch(function () { });
     }
+    var LX_MA = /^(bv|sps|vd)-[a-z0-9-]{1,70}$/, LX_GUI = {};
+    function maLX(s) { return String(s).toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 74); }
+    function oLX(k, lon) { k = maLX(k); return LX_MA.test(k) ? '<span class="luot-xem' + (lon ? " lon" : "") + '" data-lx="' + k + '" hidden>' + bt("mat") + "<b></b></span>" : ""; }
+    function vdLX(k, h) { k = maLX(k); return h && LX_MA.test(k) ? '<div class="lx-vd" data-lx-vd="' + k + '">' + h + '<p class="lx-dong">' + oLX(k, 1) + "</p></div>" : h; }
+    function lxNoi() { var d = C.demLuot || {}; return !!d.diemDem && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(d.diemDem) && !TRONG_CLAUDE; }
+    function lxHom() { return new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10); }
+    function lxDaDem(k, ghi) {
+        var ma = "cds-lx-" + (C.demLuot || {}).ma, o = {};
+        try {
+            o = JSON.parse(localStorage.getItem(ma) || "{}") || {};
+        }
+        catch (e) { }
+        if (o.ngay !== lxHom() || !Array.isArray(o.ds))
+            o = { ngay: lxHom(), ds: [] };
+        var co = o.ds.indexOf(k) >= 0;
+        if (ghi && !co) {
+            o.ds.push(k);
+            try {
+                localStorage.setItem(ma, JSON.stringify(o));
+            }
+            catch (e) { }
+        }
+        return co || (!ghi && LX_GUI[k] === lxHom());
+    }
+    function lxHien(ds) {
+        $$("[data-lx]").forEach(function (el) {
+            var n = ds[el.dataset.lx], lon = el.classList.contains("lon");
+            if (n == null || (!n && !lon))
+                return;
+            var chu = Number(n).toLocaleString("vi-VN");
+            el.querySelector("b").textContent = chu + (lon ? " lượt xem" : "");
+            el.title = chu + " lượt xem";
+            el.hidden = false;
+        });
+    }
+    function lxGoi(q, k) {
+        var d = C.demLuot;
+        if (k)
+            LX_GUI[k] = lxHom();
+        fetch(d.diemDem + "?site=" + encodeURIComponent(d.ma) + q, { cache: "no-store" }).then(function (r) { return r.json(); })
+            .then(function (x) { if (!x || x.loi || !x.ds)
+            return; if (k)
+            lxDaDem(k, 1); lxHien(x.ds); }).catch(function () { if (k)
+            LX_GUI[k] = ""; });
+    }
+    function napLX(r) {
+        var el = $$("[data-lx]");
+        if (!el.length)
+            return;
+        if (!lxNoi()) {
+            if (DUYET)
+                el.forEach(function (o) { if (!o.classList.contains("lon"))
+                    return; o.querySelector("b").textContent = "Lượt xem hiện ở web thật khi nối máy đếm"; o.hidden = false; });
+            return;
+        }
+        var ks = [];
+        el.forEach(function (o) { if (ks.indexOf(o.dataset.lx) < 0)
+            ks.push(o.dataset.lx); });
+        var tr = maLX(r || ""), xem = /^(bv|sps)-/.test(tr) && LX_MA.test(tr) && !DUYET && !lxDaDem(tr);
+        lxGoi("&ds=" + ks.slice(0, 60).join(",") + (xem ? "&trang=" + tr + "&xem=1" : ""), xem ? tr : "");
+    }
+    function demVD(k) { if (!lxNoi() || DUYET || !LX_MA.test(k) || lxDaDem(k))
+        return; lxGoi("&trang=" + k + "&xem=1", k); }
+    document.addEventListener("play", function (e) { var o = e.target && e.target.closest && e.target.closest("[data-lx-vd]"); if (o)
+        demVD(o.dataset.lxVd); }, true);
+    document.addEventListener("click", function (e) { var a = e.target && e.target.closest && e.target.closest("[data-yt],a[href*='youtube.com/watch']"), o = a && a.closest("[data-lx-vd]"); if (o)
+        demVD(o.dataset.lxVd); }, true);
     function bt(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (BT[n] || BT.cham) + "</svg>"; }
     var NHOM = CDS.nhom, SP_TAT = CDS.sanPham || [];
     var TT = C.trongTam || {}, TT_NHOM = (TT.nhom || []).filter(function (id) { return NHOM.some(function (n) { return n.id === id; }); });
@@ -183,7 +251,7 @@
             "<h3>" + (co ? '<a href="' + dich + '"' + ngoai + ">" + esc(b.tieuDe) + "</a>" : esc(b.tieuDe)) + "</h3>" +
             (b.tomTat ? "<p>" + esc(b.tomTat) + "</p>" : "") +
             '<div class="bv-lk">' + (co ? '<a class="lk" href="' + dich + '"' + ngoai + ">" + (yt ? "Xem bài và video" : "Đọc bài") + " " + bt("mui") + "</a>" : "") +
-            (yt ? '<a class="lk" href="https://www.youtube.com/watch?v=' + yt + '" target="_blank" rel="noopener">' + bt("phat") + "YouTube</a>" : "") + "</div></div></article>";
+            (yt ? '<a class="lk" href="https://www.youtube.com/watch?v=' + yt + '" target="_blank" rel="noopener">' + bt("phat") + "YouTube</a>" : "") + (trong ? oLX("bv-" + b.id) : "") + "</div></div></article>";
     }
     function bvTheoId(id) { return dsBaiViet().filter(function (b) { return b.id === id; })[0]; }
     function khoiBV(k) {
@@ -209,7 +277,7 @@
         if (!b.duyet)
             h += '<div class="khung" style="margin-top:20px"><p class="ghi-chu">Bản nháp' + (b.soanBoi === "tro-ly" ? " do trợ lý soạn từ thông tin trên trang chính thức Viettel" : "") + ", chờ anh duyệt. Bài chỉ hiện ở bản xem thử; duyệt ở trang Quản trị › Nội dung thì bài mới lên bản công khai.</p></div>";
         h += '<section class="dai"><div class="khung bv-ct"><article class="bv-bai">' +
-            '<div class="bv-meta"><span>' + esc(anDT() ? "KẾT NỐI SỐ" : CN.hoTen) + "</span>" + (b.ngay ? "<span>" + esc(ngayVN(b.ngay)) + "</span>" : "") + "</div>" +
+            '<div class="bv-meta"><span>' + esc(anDT() ? "KẾT NỐI SỐ" : CN.hoTen) + "</span>" + (b.ngay ? "<span>" + esc(ngayVN(b.ngay)) + "</span>" : "") + oLX("bv-" + b.id, 1) + "</div>" +
             (b.anh ? '<figure class="bv-hinh"><img src="' + esc(b.anh) + '" alt="" width="1200" height="800"><figcaption>' + (/^https:/.test(b.anhGoc || "") ? "Ảnh từ trang chính thức " + esc(tenMien(b.anhGoc)) : "Ảnh minh họa") + "</figcaption></figure>" : "") +
             '<div class="bv-chu">' + b.noiDung.map(khoiBV).join("") + "</div>" +
             ((b.nguonThamKhao || []).length ? '<div class="bv-tk"><h3>Nguồn tham khảo</h3><ul>' + b.nguonThamKhao.filter(function (x) { return httpsOk(x.url); }).map(function (x) { return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.ten) + "</a></li>"; }).join("") + "</ul><p>Thông tin sản phẩm có thể thay đổi; áp dụng theo thông tin chính thức của Viettel tại thời điểm triển khai.</p></div>" : "") +
@@ -442,7 +510,8 @@
             return '<div class="sp-anh' + (p.anhVua ? " vua" : "") + (p.anhNgang ? " ngang" : "") + (lon ? " lon" : "") + '"><span class="sp-nen" style="background-image:url(&quot;' + esc(p.anh) + '&quot;)"></span><img src="' + esc(p.anh) + '" alt="' + esc(p.ten) + '"' + (lon ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async">' + video + "</div>";
         return '<div class="sp-anh tron' + (lon ? " lon" : "") + '"><span class="luoi-3d" aria-hidden="true"></span><span class="bt">' + bt(p.bt || n.bt) + "</span><b>" + esc(tenNgan(p.ten)) + "</b><small>Giải pháp Viettel</small>" + video + "</div>";
     }
-    function khungVideo(p) {
+    function khungVideo(p) { return vdLX("vd-" + p.id, khungVideo0(p)); }
+    function khungVideo0(p) {
         if (p.videoTep)
             return '<div class="video tep"><video controls preload="none" playsinline' + ((p.videoAnh || p.anh) ? ' poster="' + esc(p.videoAnh || p.anh) + '"' : "") + ' aria-label="' + esc(p.videoTen || "Video giới thiệu " + p.ten) + '"><source src="' + esc(p.videoTep) + '" type="video/mp4"></video></div>' +
                 '<p class="video-nguon">' + (p.videoTen ? esc(p.videoTen) + ". " : "") + 'Video của Viettel đang đăng trên trang chính thức <a href="' + esc(p.videoNguon || p.nguon) + '" target="_blank" rel="noopener">' + esc(tenMien(p.videoNguon || p.nguon)) + "</a>.</p>";
@@ -1732,6 +1801,7 @@
         if (r === "quan-tri")
             veQT();
         demLuot(r);
+        napLX(r);
         if (!tl.mo)
             $("#noi").hidden = r === "quan-tri";
     }
@@ -1813,6 +1883,7 @@
             var pv = spTheoId(t.dataset.chonVideo), o = $("#video-chon");
             if (pv && o) {
                 o.innerHTML = gocVideo(pv);
+                napLX();
                 $$("[data-chon-video]").forEach(function (b) { b.setAttribute("aria-pressed", b === t ? "true" : "false"); });
             }
             return;
