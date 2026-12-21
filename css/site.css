@@ -1402,3 +1402,11 @@ body{padding-bottom:0}
   @keyframes cumBay{50%{transform:translateY(-12px)}}
   @keyframes tdChay{to{stroke-dashoffset:-26}}
 }
+
+
+.gio-buoc{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 18px;padding:0}
+.gio-buoc li{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--ke);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.35}
+.gio-buoc b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--do);color:#fff;font-size:14px}
+.kq-tieu{font-size:17px;font-weight:800;margin:6px 0 10px}
+.kq .bang-don small{display:block}
+@media (max-width:760px){.gio-buoc{grid-template-columns:1fr 1fr}.gio-buoc li{font-size:13px;padding:9px 10px}}
