@@ -1423,3 +1423,16 @@ body{padding-bottom:0}
 .gt-dong.gt-cuoi b{font-size:19px}
 .gt-chu{margin:8px 0 0 auto;max-width:440px;font-size:13px;color:var(--than)}
 @media (max-width:560px){.gio-tong,.gt-chu{max-width:none}}
+
+
+@media (min-width:1081px){
+  .menu-ngang .mn-cuon{justify-content:space-between;width:100%}
+  .menu-ngang .mn-cuon>a,.menu-ngang .mn-cuon>.co-mega>a{font-size:18px;font-weight:600;padding:14px 12px}
+  .menu-ngang .mn-cuon>a:first-child{padding-left:0}
+  .menu-ngang .mn-cuon>a:last-child{padding-right:0}
+  .menu-ngang .mn-cuon>a[aria-current="page"]::after,.menu-ngang .mn-cuon>.co-mega>a[aria-current="page"]::after{left:12px;right:12px}
+  .menu-ngang .mn-cuon>a:first-child[aria-current="page"]::after{left:0}
+  .menu-ngang .mn-cuon>a:last-child[aria-current="page"]::after{right:0}
+  .menu-ngang .mui-xuong{font-size:12px;margin-left:5px}
+}
+@media (min-width:1081px) and (max-width:1200px){.menu-ngang .mn-cuon>a,.menu-ngang .mn-cuon>.co-mega>a{font-size:17px;padding:14px 8px}}

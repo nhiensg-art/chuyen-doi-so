@@ -353,7 +353,7 @@
         return (location.hash || "").replace(/^#/, "") || "trang-chu";
     }
     function anMuc(r) { return (C.anMuc || []).indexOf(r) >= 0; }
-    var MENU = [["trang-chu", "Trang chủ"], ["san-pham", "Sản phẩm"], ["giai-phap", "Giải pháp"], ["cong-nghe", "Công nghệ"], ["bai-viet", "Bài viết"], ["du-an", "Dự án"], ["gioi-thieu", "Giới thiệu"]].filter(function (m) { return !anMuc(m[0]); });
+    var MENU = [["trang-chu", "Trang chủ"], ["san-pham", "Sản phẩm"], ["giai-phap", "Giải pháp"], ["cong-nghe", "Công nghệ"], ["bai-viet", "Bài viết"], ["video", "Video"], ["du-an", "Dự án"], ["gioi-thieu", "Giới thiệu"], ["lien-he", "Liên hệ"]].filter(function (m) { return !anMuc(m[0]); });
     var MENU_THEM = [["gp-ca-nhan-gia-dinh", "Cá nhân, gia đình"], ["video", "Video"], ["tammi", "Kết nối Tammi"], ["lien-he", "Liên hệ"], ["dang-ky", "Đăng ký tư vấn"]];
     function theoAM(s) { return String(s || "").replace(/\{hoTen\}/g, CN.hoTen).replace(/\{donVi\}/g, CN.donVi).replace(/\{diaBan\}/g, CN.diaBan || ""); }
     function megaMenu() {
@@ -441,7 +441,7 @@
                         return '<div class="co-mega"><a href="' + lk(m[0]) + '" data-r="' + m[0] + '">' + m[1] + ' <span class="mui-xuong" aria-hidden="true">▾</span></a>' + megaMenu() + "</div>";
                     return '<a href="' + lk(m[0]) + '" data-r="' + m[0] + '">' + m[1] + "</a>";
                 }).join("") + "</div></nav></div></div>" +
-                '<div class="menu-ra" id="menu-ra" hidden><div class="khung"><div class="mr-cot"><b>Trang</b>' + MENU.concat(MENU_THEM).filter(bv).map(function (m) { return '<a href="' + lk(m[0]) + '" data-r="' + m[0] + '">' + m[1] + "</a>"; }).join("") + "</div>" +
+                '<div class="menu-ra" id="menu-ra" hidden><div class="khung"><div class="mr-cot"><b>Trang</b>' + MENU.concat(MENU_THEM.filter(function (t) { return !MENU.some(function (m) { return m[0] === t[0]; }); })).filter(bv).map(function (m) { return '<a href="' + lk(m[0]) + '" data-r="' + m[0] + '">' + m[1] + "</a>"; }).join("") + "</div>" +
                 '<div class="mr-cot"><b>7 nhóm giải pháp</b>' + NHOM.map(function (n) { return '<a href="' + lk("gp-" + n.id) + '" data-r="gp-' + n.id + '"><small>' + n.stt + "</small> " + esc(tenNhomNgan(n)) + "</a>"; }).join("") + "</div></div></div>";
         $("#chan").innerHTML =
             '<div class="khung"><div><span class="logo-chan">' + logoKNS("mau") + "</span>" +
