@@ -1,8 +1,8 @@
 window.CDS = window.CDS || {};
 CDS.cauHinh = {
-    phienBan: "KNS 1.1.28 · 21/12/2026",
+    phienBan: "KNS 1.1.30 · 21/12/2026",
     anMuc: ["du-an", "tin-tuc"],
-    datMua: false,
+    datMua: true,
     cheDo: "duyet",
     duongDan: "hash",
     tenMien: "",
@@ -55,7 +55,7 @@ CDS.cauHinh = {
     demLuot: { diemDem: "https://script.google.com/macros/s/AKfycbxuxb10haSUaTRKV3G-6BqLcyp0DHUprOn9dQ5Qjx1j3VVYMtdx95z_r4m6IN7QGvF49Q/exec", ma: "kns" },
     baoMat: { banMoi: true, benKiemSoat: "Đặng Văn Nhiên, người phụ trách tư vấn của trang KẾT NỐI SỐ", ngayHieuLuc: "20/12/2026", thoiGianLuu: "24 tháng" },
     tiepNhan: {
-        diemNhan: "",
+        diemNhan: "https://script.google.com/macros/s/AKfycbys-BI7ZA6BBVKK9Suo52amtThCzZEB-G84p6P9S8w5RDzyghD0bRk2O6-rSnG2_LWsTg/exec",
         emailNhan: "",
         maTruoc: "YC"
     },
