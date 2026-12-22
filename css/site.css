@@ -1479,3 +1479,9 @@ body{padding-bottom:0}
 .bv-bai{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 @media print{body:has(.bv-bai)>*{display:none!important}body:has(.bv-bai)::before{content:"Bài viết chỉ đọc trực tuyến trên trang web.";display:block;padding:48px 24px;font:600 18px/1.5 sans-serif}}
 .duoi-bq{margin:6px 0 0;font-size:12.5px;line-height:1.5;opacity:.8}
+
+.kq-ok{display:flex;gap:12px;align-items:center;background:#E8F6EE;border:1px solid #9FD5B5;border-radius:12px;padding:14px 16px;margin:0 0 16px;color:#0B5A2E}
+.kq-ok-dau{flex:none;width:40px;height:40px;border-radius:50%;background:#14853F;color:#fff;display:grid;place-items:center;font-size:22px;font-weight:800;line-height:1}
+.kq-ok b{display:block;font-size:19px;font-weight:800;margin-bottom:2px}
+.kq-ok span:not(.kq-ok-dau){font-size:14.5px;color:#22492F}
+.kq{scroll-margin-top:90px}
