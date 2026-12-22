@@ -32,6 +32,8 @@
             return g + "/giai-phap/" + r.slice(3) + "/";
         if (r.indexOf("bv-") === 0)
             return g + "/bai-viet/" + r.slice(3) + "/";
+        if (r.indexOf("goi-") === 0)
+            return g + "/goi/" + r.slice(4) + "/";
         return g + "/" + r + "/";
     }
     function emYC() { return (C.tiepNhan && C.tiepNhan.emailNhan) || CN.email; }
@@ -348,6 +350,11 @@
             "</article>" +
             '<aside class="dinh"><div class="khoi">' + nguoiTV() +
             '<div style="display:grid;gap:10px"><a class="nut nut-do" href="' + lk("dang-ky") + '" data-dk="tu-van">Đăng ký tư vấn</a><button class="nut nut-vien" data-tammi="1">' + bt("qr") + "Kết nối Tammi</button></div></div></aside></div></section>";
+        var goiLQ = goiDS().filter(function (g) { return (g.bai || []).indexOf(b.id) >= 0; });
+        if (goiLQ.length)
+            h += '<section class="dai gon"><div class="khung"><h2 class="tieu-de-dai">Gói phù hợp với bài này</h2><div class="luoi-goi">' + goiLQ.map(function (g, i) {
+                return '<a class="the-goi c' + (i + 1) + '" href="' + lk("goi-" + g.id) + '">' + nhanNhapGoi(g) + "<small>" + esc(g.ten) + "</small><b>" + esc(g.tieuDe) + "</b><span>" + esc(g.moTa) + '</span><em>Xem cần làm gì ' + bt("mui") + "</em></a>";
+            }).join("") + "</div></div></section>";
         if (spLQ.length)
             h += '<section class="dai xam"><div class="khung"><h2 class="tieu-de-dai">Sản phẩm nhắc đến trong bài</h2>' + luoiSP(spLQ) + "</div></section>";
         if (khac.length)
@@ -735,6 +742,7 @@
                 '<img src="' + esc(anhBN) + '"' + (CN.anhNho && !CN.anhBanner ? ' srcset="' + esc(CN.anhNho) + " 506w, " + esc(CN.anh) + ' 796w" sizes="(max-width:560px) 45vw, 380px"' : "") + ' alt="' + esc(CN.hoTen) + ", " + esc(CN.chucDanhNgan) + " " + esc(CN.donVi) + '" width="796" height="1417" fetchpriority="high" decoding="async">' +
                 chip.map(function (c, i) { return '<span class="kh-chip c' + (i + 1) + '" aria-hidden="true">' + bt(c[0]) + "<b>" + c[1] + "</b></span>"; }).join("") + "</span>" +
                 '<figcaption><b>' + esc(CN.hoTen) + "</b><span>" + esc(CN.chucDanhNgan) + " · " + esc(CN.donVi) + "</span></figcaption></figure>") + "</div></section>";
+        h += khoiGoiTC();
         h += '<section class="dai gon"><div class="khung"><div class="dai-dau gon"><h2>7 nhóm giải pháp</h2><a class="lk" href="' + lk("giai-phap") + '">Xem tất cả ' + bt("mui") + "</a></div>" + luoiNhom() + "</div></section>";
         h += '<section class="dai gon sat"><div class="khung"><h2 class="an-chu">Truy cập nhanh</h2><div class="nhanh" role="list">' + (KNS.truyCapNhanh || []).map(function (x) {
             var p = x.sp ? spTheoId(x.sp) : null, r = x.sp ? (p ? "sp-" + x.sp : "") : x.r;
@@ -927,6 +935,42 @@
             '<aside class="dinh"><div class="khoi"><h3>' + esc(n.nutRieng || "Tư vấn " + n.ten.toLowerCase()) + '</h3><p style="color:var(--than);font-size:14.5px;margin-bottom:14px">Khảo sát hiện trạng tại đơn vị, đề xuất lộ trình và bộ giải pháp phù hợp.</p>' +
             '<div style="display:grid;gap:10px"><a class="nut nut-do" href="' + lk("dang-ky") + '" data-dk="khao-sat" data-dt="' + n.id + '">' + esc(n.nutRieng ? "Đăng ký khảo sát, tư vấn" : "Đăng ký khảo sát") + "</a>" +
             '<a class="nut nut-vien" href="' + lk("dang-ky") + '" data-dk="tong-the" data-dt="' + n.id + '">Yêu cầu giải pháp tổng thể</a>' +
+            '<button class="nut nut-mo" data-tammi="1">' + bt("qr") + "Kết nối Tammi</button></div></div></aside></div></section>";
+        return h;
+    }
+    function goiDS() { return (CDS.goiKhach || []).filter(function (g) { return DUYET || g.tt === "duyet"; }); }
+    function goiTheoId(id) { return goiDS().filter(function (g) { return g.id === id; })[0]; }
+    function nhanNhapGoi(g) { return g.tt === "duyet" ? "" : '<span class="goi-nhap">Bản nháp – chờ anh duyệt</span>'; }
+    function khoiGoiTC() {
+        var ds = goiDS();
+        if (!ds.length)
+            return "";
+        return '<section class="dai gon"><div class="khung"><div class="dai-dau gon"><h2>Anh chị đang cần việc nào?</h2></div><div class="luoi-goi">' + ds.map(function (g, i) {
+            return '<a class="the-goi c' + (i + 1) + '" href="' + lk("goi-" + g.id) + '">' + nhanNhapGoi(g) + "<small>" + esc(g.ten) + "</small><b>" + esc(g.tieuDe) + "</b><span>" + esc(g.moTa) + '</span><em>Xem cần làm gì ' + bt("mui") + "</em></a>";
+        }).join("") + "</div></div></section>";
+    }
+    function goiCT(id) {
+        var g = goiTheoId(id);
+        if (!g)
+            return khongThay();
+        var sp = g.sp.map(function (x) { var p = spTheoId(x[0]); return p ? { p: p, vt: x[1] } : null; }).filter(Boolean);
+        var bai = (g.bai || []).map(bvTheoId).filter(Boolean);
+        var ids = sp.map(function (x) { return x.p.id; }).join(",");
+        var h = dauTrang("", g.tieuDe, g.moTa, [["", "Gói " + g.ten.toLowerCase()]]);
+        h += '<section class="dai"><div class="khung hai-cot"><div>' + (g.tt === "duyet" ? "" : '<p class="ghi-chu" style="margin-bottom:14px">Bản nháp – chờ anh duyệt. Bản công khai chưa có trang này.</p>') +
+            '<div class="khoi"><h2>Anh chị có đang gặp chuyện này?</h2><ul class="ds">' + g.noiDau.map(function (x) { return "<li><span>" + esc(x) + "</span></li>"; }).join("") + "</ul>" +
+            '<a class="nut nut-do goi-cta-dt" href="' + lk("dang-ky") + '" data-dk="tu-van" data-dt="' + esc(g.dt) + '" data-sp="' + esc(ids) + '">Đăng ký tư vấn gói này</a></div>' +
+            '<div class="khoi"><h2>Cần làm gì</h2><ol class="goi-buoc">' + g.buoc.map(function (b) { return "<li><b>" + esc(b[0]) + "</b><span>" + esc(b[1]) + "</span></li>"; }).join("") + "</ol></div>" +
+            '<div class="khoi"><h2>Sản phẩm trong gói</h2><ul class="goi-sp">' + sp.map(function (x) { return '<li><a class="lk" href="' + lk("sp-" + x.p.id) + '">' + esc(tenNgan(x.p.ten)) + "</a><span>" + esc(x.vt) + "</span></li>"; }).join("") + "</ul>" +
+            luoiSP(sp.map(function (x) { return x.p; })) +
+            '<p class="ghi-chu xam" style="margin-top:14px">Gói là gợi ý gom các sản phẩm thường cần cùng nhau, không phải gói cước hay chương trình khuyến mại, không có giá riêng. Giá từng sản phẩm theo bảng niêm yết của Viettel trên trang sản phẩm; áp dụng theo báo giá chính thức tại thời điểm ký. Không bắt buộc dùng đủ các sản phẩm.</p></div>' +
+            '<div class="khoi"><h2>Hỏi nhanh</h2>' + g.hoiDap.map(function (q) { return "<details class=\"goi-hd\"><summary>" + esc(q[0]) + "</summary><p>" + esc(q[1]) + "</p></details>"; }).join("") + "</div>" +
+            (g.luuY ? '<p class="ghi-chu">' + esc(g.luuY) + "</p>" : "") +
+            (bai.length ? '<div class="khoi"><h2>Đọc thêm</h2><ul class="ds">' + bai.map(function (b) { return '<li><span><a class="lk" href="' + lk("bv-" + b.id) + '">' + esc(b.tieuDe) + "</a></span></li>"; }).join("") + "</ul></div>" : "") +
+            ((g.nguon || []).length ? '<div class="khoi"><h3>Nguồn thông tin về quy định</h3><ul class="ds">' + g.nguon.map(function (n) { return httpsOk(n.url) ? '<li><span><a class="lk" href="' + esc(n.url) + '" target="_blank" rel="noopener">' + esc(n.ten) + "</a></span></li>" : ""; }).join("") + "</ul></div>" : "") +
+            '</div><aside class="dinh"><div class="khoi"><h3>Tư vấn gói này</h3><p style="color:var(--than);font-size:14.5px;margin-bottom:14px">Để lại số điện thoại, tư vấn gọi lại theo giờ anh chị chọn, chỉ đề xuất phần anh chị thật sự cần.</p>' +
+            '<div style="display:grid;gap:10px"><a class="nut nut-do" href="' + lk("dang-ky") + '" data-dk="tu-van" data-dt="' + esc(g.dt) + '" data-sp="' + esc(ids) + '">Đăng ký tư vấn gói này</a>' +
+            '<a class="nut nut-vien" href="tel:' + esc(String(CN.dienThoai).replace(/\D/g, "")) + '">' + bt("dt") + "Gọi " + esc(sdtDep(CN.dienThoai)) + "</a>" +
             '<button class="nut nut-mo" data-tammi="1">' + bt("qr") + "Kết nối Tammi</button></div></div></aside></div></section>";
         return h;
     }
@@ -1950,6 +1994,10 @@
         else if (r === "bai-viet") {
             h = baiVietTrang();
             td = "Bài viết chia sẻ";
+        }
+        else if (r.indexOf("goi-") === 0) {
+            h = goiCT(r.slice(4));
+            td = (goiTheoId(r.slice(4)) || {}).tieuDe || "Gói giải pháp";
         }
         else if (r.indexOf("bv-") === 0) {
             h = baiVietCT(r.slice(3));
