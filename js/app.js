@@ -179,12 +179,8 @@
         var el = $$("[data-lx]");
         if (!el.length)
             return;
-        if (!lxNoi()) {
-            if (DUYET)
-                el.forEach(function (o) { if (!o.classList.contains("lon"))
-                    return; o.querySelector("b").textContent = "Lượt xem hiện ở web thật khi nối máy đếm"; o.hidden = false; });
+        if (!lxNoi())
             return;
-        }
         var ks = [];
         el.forEach(function (o) { if (ks.indexOf(o.dataset.lx) < 0)
             ks.push(o.dataset.lx); });
@@ -340,8 +336,6 @@
         var spLQ = (b.spLienQuan || []).map(spTheoId).filter(function (p) { return p && spHien().indexOf(p) >= 0; });
         var khac = dsBaiViet().filter(function (x) { return x.id !== b.id; }).slice(0, 3);
         var h = dauTrang(tenCM(b.chuyenMuc), b.tieuDe, b.tomTat || "", [["bai-viet", "Bài viết"], ["", tenCM(b.chuyenMuc)]]);
-        if (!b.duyet)
-            h += '<div class="khung" style="margin-top:20px"><p class="ghi-chu">Bản nháp' + (b.soanBoi === "tro-ly" ? " do trợ lý soạn từ thông tin trên trang chính thức Viettel" : "") + ", chờ anh duyệt. Bài chỉ hiện ở bản xem thử; duyệt ở trang Quản trị › Nội dung thì bài mới lên bản công khai.</p></div>";
         h += '<section class="dai"><div class="khung bv-ct"><article class="bv-bai">' +
             '<div class="bv-meta"><span>' + esc(anDT() ? "KẾT NỐI SỐ" : CN.hoTen) + "</span>" + (b.ngay ? "<span>" + esc(ngayVN(b.ngay)) + "</span>" : "") + oLX("bv-" + b.id, 1) + "</div>" +
             (b.anh ? '<figure class="bv-hinh"><img src="' + esc(b.anh) + '" alt="" width="1200" height="800"><figcaption>' + (/^https:/.test(b.anhGoc || "") ? "Ảnh từ trang chính thức " + esc(tenMien(b.anhGoc)) : "Ảnh minh họa") + "</figcaption></figure>" : "") +
