@@ -8,6 +8,7 @@ CDS.cauHinh = {
     tenMien: "",
     caNhan: {
         hienDanhTinh: false,
+        hienTen: true,
         tenLienHe: "tư vấn viên KẾT NỐI SỐ",
         hoTen: "",
         chucDanh: "",
