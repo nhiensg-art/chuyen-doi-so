@@ -20,6 +20,10 @@ header .khung{display:flex;align-items:center;justify-content:space-between;min-
 .buoc li{display:flex;gap:12px;align-items:flex-start;background:#F2F2F2;border-radius:16px;padding:12px 14px}
 .buoc i{flex:0 0 30px;height:30px;border-radius:10px;background:#EE0033;color:#fff;font-style:normal;font-weight:900;display:grid;place-items:center;box-shadow:0 4px 0 #C4002A}
 @media(min-width:768px){.buoc{grid-template-columns:repeat(3,1fr)}.dau h1{font-size:34px}}
+.vd{display:grid;gap:14px;margin-top:10px}@media(min-width:768px){.vd{grid-template-columns:repeat(3,1fr)}}
+.vd figure{margin:0;border:1px solid #E4E5E6;border-radius:14px;overflow:hidden;background:#F2F2F2}.vd video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.vd figcaption{padding:10px 12px;font-size:14px;color:#44494D}.vd figcaption b{display:block;color:#000;font-size:15.5px}
+.lenh{white-space:pre-wrap;background:#F2F2F2;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;margin:10px 0;color:#000}
 .the{background:#fff;border:1px solid #E4E5E6;border-radius:18px;padding:18px;margin:16px 0}
 .the h2{margin:0 0 4px;font-size:20px;font-weight:900}.the h2 em{font-style:normal;color:#EE0033;margin-right:6px}
 .the>p.goi{margin:0 0 14px;color:#44494D;font-size:14.5px}
@@ -52,7 +56,7 @@ footer{padding:22px 0 40px;font-size:13px;color:#44494D;text-align:center}
 </style>
 </head>
 <body>
-<header><div class="khung"><div class="ten"><b>KẾT NỐI</b> SỐ<small>Bộ mẫu website AM</small></div><span class="pb">MAU-AM 3.0 · 24/12/2026</span></div></header>
+<header><div class="khung"><div class="ten"><b>KẾT NỐI</b> SỐ<small>Bộ mẫu website AM</small></div><span class="pb">MAU-AM 3.1 · 25/12/2026</span></div></header>
 
 <section class="dau"><div class="khung">
   <h1>Website tư vấn <span>giống hệt KẾT NỐI SỐ</span>, của riêng anh chị</h1>
@@ -62,7 +66,7 @@ footer{padding:22px 0 40px;font-size:13px;color:#44494D;text-align:center}
     <li><i>2</i><div><b>Điền phiếu, tải tệp hồ sơ</b><br>Điền thông tin dưới đây, chọn ảnh, bấm Tải tệp hồ sơ.</div></li>
     <li><i>3</i><div><b>Tải tệp hồ sơ lên kho</b><br>GitHub tự dựng trang sau 2–3 phút: https://tên-tài-khoản.github.io</div></li>
   </ol>
-  <p style="margin-top:14px"><a class="nut" href="huong-dan-am-tao-web-3.0.pdf" target="_blank" rel="noopener">Tải hướng dẫn PDF có hình</a> <a class="nut phu" href="https://github.com/nhiensg-art/kns-mau-am#readme" target="_blank" rel="noopener">Xem trên GitHub</a></p>
+  <p style="margin-top:14px"><a class="nut" href="huong-dan-am-tao-web-3.0.pdf" target="_blank" rel="noopener">Tải hướng dẫn PDF có hình</a> <a class="nut phu" href="https://github.com/TEN-TO-CHUC/kns-mau-am#readme" target="_blank" rel="noopener">Xem trên GitHub</a></p>
 </div></section>
 
 <main class="khung">
@@ -71,7 +75,7 @@ footer{padding:22px 0 40px;font-size:13px;color:#44494D;text-align:center}
   <p class="goi">Làm trên máy tính. Không gửi mật khẩu GitHub cho ai.</p>
   <ol class="luu so">
     <li>Đăng ký tài khoản tại <b>github.com</b> (đã có thì đăng nhập). Tên tài khoản (Username) ngắn, chữ thường.</li>
-    <li>Mở bộ mẫu: <a href="https://github.com/nhiensg-art/kns-mau-am" target="_blank" rel="noopener"><b>github.com/nhiensg-art/kns-mau-am</b></a>. Bấm nút xanh <b>Use this template</b>, chọn <b>Create a new repository</b>.</li>
+    <li>Mở bộ mẫu: <a href="https://github.com/TEN-TO-CHUC/kns-mau-am" target="_blank" rel="noopener"><b>github.com/TEN-TO-CHUC/kns-mau-am</b></a>. Bấm nút xanh <b>Use this template</b>, chọn <b>Create a new repository</b>.</li>
     <li>Ô <b>Repository name</b> ghi đúng <span class="lenh-gh">tên-tài-khoản.github.io</span> (ví dụ tài khoản <i>gpslongthanh</i> thì ghi <i>gpslongthanh.github.io</i>). Chọn <b>Public</b>, bấm <b>Create repository</b>.</li>
     <li>Trong kho vừa tạo: <b>Settings</b> → <b>Pages</b> → mục <b>Source</b> chọn <b>GitHub Actions</b>.</li>
   </ol>
@@ -112,8 +116,33 @@ footer{padding:22px 0 40px;font-size:13px;color:#44494D;text-align:center}
   <div class="bao" id="bao"></div>
 </section>
 
+<section class="the" id="sua-bang-ai">
+  <h2><em>4</em>Sửa trang bằng lời với AI</h2>
+  <p class="goi">Trang đã chạy, muốn sửa chữ, thêm dòng? Kết nối AI với kho GitHub một lần, sau đó chỉ cần gõ yêu cầu. AI tự sửa và tạo Pull Request; anh chị bấm Merge pull request, Confirm merge, 2–3 phút sau trang tự cập nhật.</p>
+  <div class="vd">
+  <figure><video controls preload="none" playsinline poster="video/sua-web-claude-code.jpg"><source src="video/sua-web-claude-code.mp4" type="video/mp4"></video><figcaption><b>Claude Code</b>claude.ai/code · cần gói Claude Pro trở lên</figcaption></figure>
+  <figure><video controls preload="none" playsinline poster="video/sua-web-codex-chatgpt.jpg"><source src="video/sua-web-codex-chatgpt.mp4" type="video/mp4"></video><figcaption><b>Codex trong ChatGPT</b>chatgpt.com/codex · cần gói ChatGPT trả phí</figcaption></figure>
+  <figure><video controls preload="none" playsinline poster="video/sua-web-jules-gemini.jpg"><source src="video/sua-web-jules-gemini.mp4" type="video/mp4"></video><figcaption><b>Jules của Google</b>jules.google · có gói miễn phí</figcaption></figure>
+  </div>
+  <p class="goi" style="margin-top:12px">Video dùng ảnh minh họa, giao diện thật có thể khác. Câu lệnh mẫu dán vào AI trước khi ghi việc cần sửa:</p>
+  <div class="lenh" id="lenhAI">Đây là website tư vấn giải pháp Viettel của tôi, dựng từ bộ mẫu KẾT NỐI SỐ, chạy bằng GitHub Pages.
+Quy tắc bắt buộc:
+1. Chỉ sửa tệp trong thư mục trang/ (và trang-co-anh/ nếu có cùng tệp). Không sửa .github/, cong-cu/, ho-so-am.json.
+2. Không sửa các mã giữ chỗ như 0909000001, 0909000002, am.email@kns-thay-the.invalid, KNSDIABAN, KNSDONVI, kns-ten-mien.invalid. Thông tin cá nhân tôi đổi bằng phiếu riêng.
+3. Không sửa giá, không thêm khuyến mại, không thêm chính sách, không thêm Zalo, không thêm số liệu chưa có nguồn.
+4. Không thêm thông tin khách hàng, mật khẩu, mã bí mật.
+5. Giữ màu, chữ, bố cục chung. Trang phải xem tốt trên điện thoại.
+6. Sửa xong, liệt kê từng tệp đã sửa và sửa gì, rồi tạo Pull Request để tôi duyệt. Không tự đưa thẳng lên nhánh main.
+Việc cần sửa: …</div>
+  <button class="nut" type="button" id="chepLenhAI">Sao chép câu lệnh mẫu</button> <span id="chepLenhAIBao" class="tt-anh"></span>
+  <ul class="luu" style="margin-top:12px">
+    <li>Mỗi lần chỉ nhờ một việc nhỏ, ghi rõ trang nào, chữ nào. Ví dụ: "Ở trang Liên hệ, thêm dòng Giờ làm việc: 8:00–17:30, Thứ Hai đến Thứ Bảy."</li>
+    <li>Không gửi mật khẩu GitHub cho AI hay cho ai. Chỉ bấm cho phép trên trang GitHub, và chỉ chọn kho trang web của mình.</li>
+  </ul>
+</section>
+
 <section class="the">
-  <h2><em>4</em>Lưu ý</h2>
+  <h2><em>5</em>Lưu ý</h2>
   <ul class="luu">
     <li>Trang của anh chị là bản sao tại thời điểm tạo kho. Khi kênh cập nhật sản phẩm, bài viết, anh chị tạo lại kho từ bộ mẫu mới và tải lại tệp hồ sơ.</li>
     <li>Đã có kho tên-tài-khoản.github.io làm trước đây: vào Settings của kho cũ, đổi tên (ví dụ web-cu) rồi mới tạo kho mới từ bộ mẫu.</li>
@@ -123,7 +152,7 @@ footer{padding:22px 0 40px;font-size:13px;color:#44494D;text-align:center}
   </ul>
 </section>
 </main>
-<footer>Bộ mẫu website AM · KẾT NỐI SỐ · MAU-AM 3.0 · cập nhật 24/12/2026<br>Trang này không lưu và không gửi thông tin anh chị nhập.</footer>
+<footer>Bộ mẫu website AM · KẾT NỐI SỐ · MAU-AM 3.1 · cập nhật 25/12/2026<br>Trang này không lưu và không gửi thông tin anh chị nhập.</footer>
 
 <script>
 (function () {
@@ -181,7 +210,7 @@ footer{padding:22px 0 40px;font-size:13px;color:#44494D;text-align:center}
     });
     xoa.addEventListener("click", function () { ANH[loai] = ""; inp.value = ""; xem.hidden = true; xem.removeAttribute("src"); xoa.hidden = true; tt.textContent = ""; });
   });
-  var anhGoc = function (u) { return new Promise(function (ok, hong) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { hong(new Error(u)); }; i.src = u + "?v=24/12/2026"; }); };
+  var anhGoc = function (u) { return new Promise(function (ok, hong) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { hong(new Error(u)); }; i.src = u + "?v=25/12/2026"; }); };
   var soDT = function (d) { return d.slice(0, 4) + " " + d.slice(4, 7) + " " + d.slice(7); };
   var chuGian = function (tx, t, x, y, gian, toiDa) { var w = 0, i; for (i = 0; i < t.length; i++) w += tx.measureText(t[i]).width + gian; var k = w > toiDa ? toiDa / w : 1; tx.save(); tx.translate(x, y); tx.scale(k, 1); var cx = 0; for (i = 0; i < t.length; i++) { tx.fillText(t[i], cx, 0); cx += tx.measureText(t[i]).width + gian; } tx.restore(); };
   /* Ảnh chia sẻ link và đầu báo giá: lấy ảnh của kênh, thay dòng tên miền và hotline bằng của AM */
@@ -237,6 +266,12 @@ footer{padding:22px 0 40px;font-size:13px;color:#44494D;text-align:center}
   });
   $("tai").addEventListener("click", function () { if (HS) taiVe(); });
 })();
+</script>
+<script>
+document.getElementById("chepLenhAI").addEventListener("click",function(){var t=document.getElementById("lenhAI").innerText,b=document.getElementById("chepLenhAIBao");
+var xong=function(){b.textContent="Đã sao chép. Dán vào AI rồi ghi việc cần sửa ở dòng cuối."};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(xong,function(){chonChu()})}else chonChu();
+function chonChu(){var r=document.createRange();r.selectNodeContents(document.getElementById("lenhAI"));var se=getSelection();se.removeAllRanges();se.addRange(r);try{document.execCommand("copy");xong()}catch(e){b.textContent="Chữ đã được chọn, bấm Sao chép trên máy."}}});
 </script>
 </body>
 </html>
