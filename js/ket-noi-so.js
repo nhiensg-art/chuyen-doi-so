@@ -24,9 +24,11 @@ window.CDS = window.CDS || {};
         { ten: "Cloud, AI", bt: "may", r: "cong-nghe" }
     ];
     var MAU = { do: "#EE0033", den: "#000000", than: "#44494D", xam: "#B5B4B4", nhat: "#F2F2F2", trang: "#FFFFFF" };
+    var TM = function () { return String((KNS.thuongHieu && KNS.thuongHieu.tenMien) || "").toUpperCase(); };
+    var vua = function (phu, rong) { return phu.length > 18 ? ' textLength="' + Math.min(rong, Math.round(phu.length * 8)) + '" lengthAdjust="spacingAndGlyphs"' : ""; };
     function chu(x, y, c1, c2, phu, mPhu) {
         return '<text x="' + x + '" y="' + y + '" font-family="Roboto,Arial,Helvetica,sans-serif" font-weight="900" font-size="25" letter-spacing=".3" fill="' + c1 + '">KẾT NỐI <tspan fill="' + c2 + '">SỐ</tspan></text>' +
-            '<text x="' + (x + 1) + '" y="' + (y + 17) + '" font-family="Roboto,Arial,Helvetica,sans-serif" font-weight="500" font-size="11" letter-spacing="1.1" fill="' + mPhu + '">' + phu + "</text>";
+            '<text x="' + (x + 1) + '" y="' + (y + 17) + '"' + vua(phu, 226 - x) + ' font-family="Roboto,Arial,Helvetica,sans-serif" font-weight="500" font-size="11" letter-spacing="1.1" fill="' + mPhu + '">' + phu + "</text>";
     }
     KNS.logo = function (pa, kieu, nhan) {
         var t = kieu === "trang", c1 = t ? MAU.trang : MAU.den, c2 = MAU.do, cThan = t ? MAU.trang : MAU.than, cPhu = t ? MAU.xam : MAU.than;
@@ -38,20 +40,20 @@ window.CDS = window.CDS || {};
                 g += '<circle cx="' + (28 + 19 * Math.cos(a)).toFixed(2) + '" cy="' + (28 + 19 * Math.sin(a)).toFixed(2) + '" r="4.6" fill="' + (i === 0 ? MAU.do : cThan) + '"/>';
             }
             g += '<circle cx="28" cy="28" r="8.5" fill="' + MAU.do + '"/>';
-            return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 58"' + aria + ">" + g + chu(62, 29, c1, c2, "KETNOISO.ONLINE", cPhu) + "</svg>";
+            return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 58"' + aria + ">" + g + chu(62, 29, c1, c2, TM(), cPhu) + "</svg>";
         }
         if (pa === "3") {
             return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 58"' + aria + ">" +
                 '<text x="2" y="31" font-family="Roboto,Arial,Helvetica,sans-serif" font-weight="900" font-size="27" letter-spacing=".2" fill="' + c1 + '">KẾT NỐI</text>' +
                 '<rect x="118" y="6" width="58" height="33" rx="10" fill="' + MAU.do + '"/>' +
                 '<text x="147" y="32" text-anchor="middle" font-family="Roboto,Arial,Helvetica,sans-serif" font-weight="900" font-size="25" fill="#FFFFFF">SỐ</text>' +
-                '<text x="3" y="52" font-family="Roboto,Arial,Helvetica,sans-serif" font-weight="500" font-size="11" letter-spacing="1.1" fill="' + cPhu + '">KETNOISO.ONLINE</text></svg>';
+                '<text x="3" y="52" font-family="Roboto,Arial,Helvetica,sans-serif" font-weight="500" font-size="11" letter-spacing="1.1" fill="' + cPhu + '"' + vua(TM(), 184) + '>' + TM() + '</text></svg>';
         }
         g = '<path d="M14 9v38" stroke="' + cThan + '" stroke-width="7" stroke-linecap="round"/>' +
             '<path d="M15 28L39 11M15 28l24 17" stroke="' + MAU.do + '" stroke-width="6" stroke-linecap="round"/>' +
             '<circle cx="40" cy="11" r="6" fill="' + MAU.do + '"/><circle cx="40" cy="45" r="6" fill="' + MAU.do + '"/>' +
             '<circle cx="15" cy="28" r="6.5" fill="' + (t ? "#111214" : MAU.trang) + '" stroke="' + MAU.do + '" stroke-width="3.5"/>';
-        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 58"' + aria + ">" + g + chu(58, 29, c1, c2, "KETNOISO.ONLINE", cPhu) + "</svg>";
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 58"' + aria + ">" + g + chu(58, 29, c1, c2, TM(), cPhu) + "</svg>";
     };
     KNS.phuongAnLogo = [
         { id: "1", ten: "Phương án 1 – Kết nối", y: "Chữ K dựng từ các nút mạng nối với nhau: kết nối con người, tổ chức với công nghệ. Dễ nhận ra ở cỡ nhỏ (biểu tượng trình duyệt, ảnh đại diện).", deXuat: true },
