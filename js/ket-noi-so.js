@@ -8,7 +8,7 @@ window.CDS = window.CDS || {};
         khauHieu: "Kết nối công nghệ – Kiến tạo tương lai",
         thongDiep: "CHUYỂN ĐỔI SỐ CÙNG VIETTEL",
         logo: "1",
-        logoDaDuyet: false,
+        logoDaDuyet: true,
         tuyenBoAnDanh: "",
         tuyenBo: ""
     };

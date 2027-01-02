@@ -15,7 +15,7 @@ CDS.cauHinh = {
         chucDanhNgan: "",
         donVi: "Viettel Đồng Nai",
         diaBan: "Đồng Nai",
-        dienThoai: "0978802626",
+        dienThoai: "0868243357",
         email: "nhiensg@gmail.com",
         linhVuc: "Viễn thông, công nghệ thông tin và chuyển đổi số",
         anh: "",
